@@ -415,11 +415,16 @@ Coffre.gadgets = {
   const ecris = (n, l) => { let s = ''; for (let i = 0; i < l; i++) { s = A[n % 32] + s; n = Math.floor(n / 32); } return s; };
   const lis = s => [...s].reduce((n, c) => n * 32 + A.indexOf(c), 0);
   C.somme = somme;
-  C.code = (sel, vp, et, min, date) => { const j = Math.max(0, Math.floor((date - J0) / 864e5)), t = ecris(vp, 3) + ecris(et, 2) + ecris(Math.min(min, 32767), 3) + ecris(j, 3); const x = t + ecris(somme(sel + t), 4); return `${x.slice(0, 5)}-${x.slice(5, 10)}-${x.slice(10)}`; };
+  C.numero = n => ecris(n, 3);   // numéro de partie, tel qu'écrit sur le bon
+  C.code = (sel, vp, et, min, date, n) => { const j = Math.max(0, Math.floor((date - J0) / 864e5)), t = ecris(vp, 3) + ecris(et, 2) + ecris(Math.min(min, 32767), 3) + ecris(j, 3) + ecris(n % 32768, 3); const x = t + ecris(somme(sel + t), 4); return `${x.slice(0, 6)}-${x.slice(6, 12)}-${x.slice(12)}`; };
   C.lisCode = (sel, code) => {
-    const x = String(code).toUpperCase().replace(/[^0-9A-Z]/g, ''); if (x.length !== 15 || [...x].some(c => !A.includes(c))) return null;
-    const t = x.slice(0, 11); if (ecris(somme(sel + t), 4) !== x.slice(11)) return null;
-    const vp = lis(t.slice(0, 3)), et = lis(t.slice(3, 5)); return { vp, et, min: lis(t.slice(5, 8)), date: new Date(J0 + lis(t.slice(8)) * 864e5), montant: C.PALIERS[C.palier(vp, et)][0] };
+    const x = String(code).toUpperCase().replace(/[^0-9A-Z]/g, ''); if (x.length !== 18 || [...x].some(c => !A.includes(c))) return null;
+    const t = x.slice(0, 14); if (ecris(somme(sel + t), 4) !== x.slice(14)) return null;
+    const vp = lis(t.slice(0, 3)), et = lis(t.slice(3, 5)), min = lis(t.slice(5, 8)), date = new Date(J0 + lis(t.slice(8, 11)) * 864e5);
+    /* Finir le jeu donne au moins une étoile par mini-jeu de cours (22) : le reste ne peut pas venir d'une vraie partie */
+    if (vp > C.MAX || et > C.ETOILES || et < 22) return null;
+    const doutes = []; if (min < 60) doutes.push('moins d\'une heure de jeu'); if (date > Date.now() + 864e5) doutes.push('date dans le futur');
+    return { vp, et, min, date, partie: t.slice(11), doutes, montant: C.PALIERS[C.palier(vp, et)][0] };
   };
 })();
 
@@ -547,18 +552,29 @@ Coffre.gadgets = {
     return nb >= seuil ? { statut: 'presque', details, message: `Presque : ${nb} valeur${nb > 1 ? 's' : ''} juste${nb > 1 ? 's' : ''} sur ${R.length}.` } : { statut: 'faux', details };
   };
   const normal = s => String(s).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+  const base = (q, d) => {
+    switch (q.type) {
+      case 'nombre': return unNombre(d, q.reponse, q.tol);
+      case 'expression': return uneExpr(d, q);
+      case 'qcm': return d === q.bonne ? JUSTE : FAUX;
+      case 'matrice': { const R = q.reponse.flat(); return lot(R.map((v, i) => unNombre(d[i], v, q.tol)).map(r => r.statut === 'presque' ? FAUX : r), R.length - (R.length > 4 ? 2 : 1)); }
+      case 'champs': return lot(q.champs.map((c, i) => c.variable ? uneExpr(d[i], c) : unNombre(d[i], c.reponse, c.tol)).map(r => r.statut === 'presque' ? FAUX : r), Math.max(1, q.champs.length - 1));
+      case 'ordre': case 'associer': return lot(d.map((x, i) => x === i ? JUSTE : FAUX), d.length > 3 ? d.length - 2 : d.length);
+    }
+  };
+  const estSimple = (q, d) => {
+    const s = nettoie(d).replace(/\s+/g, '');
+    if (q.type === 'nombre') return !/[+*^(]|\d-|\/.*\//.test(s.replace(/[()]/g, ''));
+    const v = q.variable || 'x', n = s.toLowerCase().split(v).length - 1;
+    return n <= 1 && !/\//.test(s) && !/\d\*\(?-?\d/.test(s) && !/\^\(-?\d+[-+*]/.test(v === 'n' ? '' : s);
+  };
   Coffre.verif = {
     analyse, evalue, latex, valeur, nettoie, normal,
     /* donnee : texte | index | tableau de textes, selon le type */
     corrige(q, d) {
-      switch (q.type) {
-        case 'nombre': return unNombre(d, q.reponse, q.tol);
-        case 'expression': return uneExpr(d, q);
-        case 'qcm': return d === q.bonne ? JUSTE : FAUX;
-        case 'matrice': { const R = q.reponse.flat(); return lot(R.map((v, i) => unNombre(d[i], v, q.tol)).map(r => r.statut === 'presque' ? FAUX : r), R.length - (R.length > 4 ? 2 : 1)); }
-        case 'champs': return lot(q.champs.map((c, i) => c.variable ? uneExpr(d[i], c) : unNombre(d[i], c.reponse, c.tol)).map(r => r.statut === 'presque' ? FAUX : r), Math.max(1, q.champs.length - 1));
-        case 'ordre': case 'associer': return lot(d.map((x, i) => x === i ? JUSTE : FAUX), d.length > 3 ? d.length - 2 : d.length);
-      }
+      /* « simple » : on attend le résultat final, pas le calcul recopié. Ne dit pas si c'est juste */
+      if (q.simple && typeof d === 'string') { const r = base(q, d); return r.statut !== 'illisible' && !estSimple(q, d) ? { statut: 'simplifie', message: 'Écris le résultat final, sans calcul à terminer. Ça ne compte pas comme une erreur.' } : r; }
+      return base(q, d);
     }
   };
 })();
@@ -797,7 +813,7 @@ Coffre.videos = {
 /* Moteur : progression, sauvegarde, écrans */
 (() => {
   const { el, rendu } = Coffre, UI = Coffre.UI, CLE = 'le-coffre-v1';
-  const neuf = () => ({ v: 1, pts: 0, serie: 0, best: 0, temps: 0, son: 1, fin: 0, l: {}, p: {}, d: 0, inv: {}, tenue: 'classique', tenues: ['classique'], m: {}, vu: {}, q: {}, a: {}, bon: null });
+  const neuf = () => ({ v: 1, pts: 0, serie: 0, best: 0, temps: 0, son: 1, fin: 0, l: {}, p: {}, d: 0, inv: {}, tenue: 'classique', tenues: ['classique'], m: {}, vu: {}, q: {}, a: {}, bon: null, c: {}, n: 1 + Math.floor(Math.random() * 32767) });
   let E = neuf(), app, ici = null;
   const J = Coffre.jeu = {};
   /* VP : on garde le meilleur gain de chaque question (E.q) et de chaque passage (E.a). E.pts en est la somme */
@@ -814,8 +830,11 @@ Coffre.videos = {
   const qui = v => { try { if (v) localStorage.setItem(QUI, v); return localStorage.getItem(QUI); } catch (e) { return null; } };
   const endort = () => { if (dort) return; dort = true; window.dispatchEvent(new Event('blur')); const o = el('div.u-dort', document.body), c = el('div', o); el('h2', c, 'Partie ouverte ailleurs'); el('p', c, 'Le Coffre tourne dans un autre onglet. Pour ne rien perdre, on ne joue que dans un seul à la fois.'); el('button.btn', c, 'Jouer ici').addEventListener('click', () => location.reload()); };
   const sauve = () => { if (dort) return; const q = qui(); if (q !== MOI) { if (q !== vu) return endort(); vu = qui(MOI); } E.pts = J.vp(); try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { } };
-  const charge = () => { vu = qui(); try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1) { E = Object.assign(neuf(), x); convertis(E); E.pts = J.vp(); } } catch (e) { } };
+  const charge = () => { vu = qui(); try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1) { E = Object.assign(neuf(), x); convertis(E); if (E.bon && !E.bon.n && E.bon.t) { E.bon.n = E.n; E.bon.code = codeBon(E.bon); } E.pts = J.vp(); } } catch (e) { } };
   const son = n => { try { E.son && UI.son && UI.son(n); } catch (e) { } };
+  /* Bons déjà encaissés sur cet appareil, par numéro de partie : recoller un vieux code rend le même bon */
+  const CLEB = CLE + '-bons', bons = (n, b) => { try { const L = JSON.parse(localStorage.getItem(CLEB)) || {}; if (b) { L[n] = b; localStorage.setItem(CLEB, JSON.stringify(L)); } return L[n] || null; } catch (e) { return null; } };
+  const codeBon = b => CG.code(window.__S, b.vp, b.et, b.min, b.t, b.n);
   const lec = id => E.l[id] || (E.l[id] = { e: 0, q: [], fini: 0 });
   const trouve = id => { for (const m of Coffre.mondes) for (const l of m.lecons) if (l.id === id) return [m, l]; };
   J.etat = () => E;
@@ -835,7 +854,7 @@ Coffre.videos = {
   J.prochaine = () => { for (const m of Coffre.mondes) for (const l of m.lecons) if (!J.leconFinie(l.id)) return [m, l]; return null; };
   /* Code de reprise : texte court à recopier ou à coller sur un autre Mac */
   const signe = t => CG.somme((window.__S || '') + t).toString(36);
-  J.exporte = () => { const t = btoa(JSON.stringify([E.pts, E.best, E.temps, E.fin, Object.entries(E.l).map(([k, s]) => [k, s.e, s.fini, Array.from(s.q, x => x == null ? '-' : x).join('')]), Object.keys(E.p).join(''), [E.d, E.inv, E.tenue, E.tenues, E.m, Object.keys(E.vu)], [E.q, E.a, E.bon]])).replace(/=+$/, ''); return `C2.${t}.${signe(t)}`; };
+  J.exporte = () => { const t = btoa(JSON.stringify([E.pts, E.best, E.temps, E.fin, Object.entries(E.l).map(([k, s]) => [k, s.e, s.fini, Array.from(s.q, x => x == null ? '-' : x).join('')]), Object.keys(E.p).join(''), [E.d, E.inv, E.tenue, E.tenues, E.m, Object.keys(E.vu)], [E.q, E.a, E.bon, E.n, E.c]])).replace(/=+$/, ''); return `C2.${t}.${signe(t)}`; };
   J.importe = c => {
     try {
       const [v, corps, som] = c.replace(/\s+/g, '').split('.'); if (v !== 'C2' || signe(corps) !== som) return false;
@@ -844,7 +863,7 @@ Coffre.videos = {
       [...String(A || '')].forEach(k => { N.p[k] = 1; });
       L.forEach(([k, e, fi, q]) => { if (trouve(k)) N.l[k] = { e: +e || 0, fini: +fi || 0, q: [...String(q)].map(x => x === '-' ? null : +x) }; });
       if (Array.isArray(X)) { N.d = +X[0] || 0; N.inv = X[1] || {}; if (Array.isArray(X[3])) { N.tenues = X[3].map(String); N.tenue = String(X[2]); } N.m = X[4] || {}; (X[5] || []).forEach(k => { N.vu[k] = 1; }); }
-      if (Array.isArray(Y)) { N.q = Y[0] || {}; N.a = Y[1] || {}; N.bon = Y[2] || null; } convertis(N);
+      if (Array.isArray(Y)) { N.q = Y[0] || {}; N.a = Y[1] || {}; N.bon = Y[2] || null; N.c = Y[4] || {}; } N.n = Array.isArray(Y) && +Y[3] || 1 + CG.somme(corps) % 32767; convertis(N); if (!N.bon) N.bon = bons(N.n);
       /* Un bon déjà encaissé ne s'efface jamais avec un code */ if (E.bon) N.bon = E.bon;
       E = N; sauve(); return true;
     } catch (e) { return false; }
@@ -884,7 +903,7 @@ Coffre.videos = {
   J.coffre = () => J.raconte('fin', ouvreCoffre);
   const ouvreCoffre = () => { const deja = !!E.fin; E.fin = 1; sauve(); ici = null; UI.coffre(page('p-coffre'), J, deja); };
   /* Encaisser fige le palier : le bon ne change plus, même si on rejoue */
-  J.encaisse = () => { if (E.bon) return E.bon; const vp = J.vp(), et = J.etoiles(), min = Math.floor(E.temps / 60), t = Date.now(); E.bon = { montant: CG.PALIERS[CG.palier(vp, et)][0], vp, et, min, t, code: CG.code(window.__S, vp, et, min, t) }; sauve(); return E.bon; };
+  J.encaisse = () => { if (E.bon || !E.fin) return E.bon; const vp = J.vp(), et = J.etoiles(), min = Math.floor(E.temps / 60), t = Date.now(); E.bon = { montant: CG.PALIERS[CG.palier(vp, et)][0], vp, et, min, t, n: E.n }; E.bon.code = codeBon(E.bon); bons(E.n, E.bon); sauve(); return E.bon; };
 
   const barre = (p, m, l, part) => {
     const b = el('header.barre', p), r = el('button.lien', b, '← Plan'); r.addEventListener('click', () => { son('clic'); J.carte(); });
@@ -938,21 +957,29 @@ Coffre.videos = {
   };
   const graine = () => Math.floor(Math.random() * 2 ** 31) + 1;
   const questions = (m, l, s) => {
-    const rejoue = s.rejoue, res = [], gains = {}, rates = []; let gagnes = 0, justes = 0, ratees = 0, pris = 0;
-    const double = !rejoue && Coffre.scene && E.inv.double ? 2 : 1;
-    const scene = Coffre.scene ? Coffre.scene.cree({ lecon: l, monde: m, total: l.questions.length, faits: 0, boss: m.id === 6, tenue: E.tenue, double: double > 1, son }) : null;
-    const file = l.questions.map((_, i) => ({ i, essai: 0 }));
-    const total = l.questions.length;
+    const total = l.questions.length, rejoue = s.rejoue;
+    /* Combat en cours, gardé à chaque réponse : quitter ou fermer la page ne rend pas les cœurs et ne perd rien.
+       f : questions à venir, x : question posée (avec sa graine), k : questions ratées, d : diamants doublés */
+    const G0 = s.libre ? null : E.c[l.id], G = G0 && Array.isArray(G0.f) && [...G0.f, ...G0.k.map(k => ({ i: k[0] })), ...(G0.x ? [G0.x] : [])].every(x => l.questions[x.i]) ? G0 : null;
+    const res = G ? G.res.slice() : [], gains = G ? Object.assign({}, G.gains) : {}, ratesK = G ? G.k.slice() : [], rates = ratesK.map(([i, g]) => J.instance(l.questions[i], g));
+    let gagnes = 0, justes = G ? G.j : 0, ratees = G ? G.r : 0, pris = G ? G.p : 0, repris = !!(G && (G.r || G.j || G.res.length || G.x && G.x.indice));
+    const double = G ? G.d : !rejoue && Coffre.scene && E.inv.double ? 2 : 1;
+    const scene = Coffre.scene ? Coffre.scene.cree({ lecon: l, monde: m, total, faits: G ? total - new Set([...G.f, ...(G.x ? [G.x] : [])].map(x => x.i)).size : 0, boss: m.id === 6, tenue: E.tenue, double: double > 1, son }) : null;
+    const file = G ? G.f.map(x => Object.assign({}, x)) : l.questions.map((_, i) => ({ i, essai: 0 }));
+    const garde = x => { if (!s.libre) E.c[l.id] = { f: file.map(y => Object.assign({}, y)), x: x ? Object.assign({}, x) : null, res: res.slice(), gains: Object.assign({}, gains), k: ratesK.slice(), j: justes, r: ratees, p: pris, d: double }; };
     const suivante = () => { if (ratees > FAUTES) return defaite(); if (!file.length) return bilan(); pose(file.shift()); };
-    const pose = (x, g = graine()) => {
+    const pose = (x, g = x.g || graine()) => {
+      x.g = g; garde(x); sauve();
       const q = J.instance(l.questions[x.i], g), p = page('p-question'); barre(p, m, l, (total - new Set([x.i, ...file.map(f => f.i)]).size) / total);
       if (scene) p.appendChild(scene.el); nettoie = () => { if (scene && !p.dataset.suite) scene.detruit(); };
       const c = el('section.fiche.question', p); el('p.surtitre', c, x.essai ? 'Une variante, pour te rattraper' : `Manche ${x.i + 1} sur ${total}`); const coeurs = el('p.vies', c), majC = () => { const n = Math.max(0, FAUTES + 1 - ratees); coeurs.innerHTML = '<i>♥</i>'.repeat(n) + '<i class="vide">♥</i>'.repeat(FAUTES + 1 - n); coeurs.setAttribute('aria-label', `${n} cœurs sur ${FAUTES + 1}`); }; majC();
       el('div.enonce', c, q.enonce); if (q.figure) q.figure(el('div.figure', c));
-      const z = el('div.reponse', c), S = Coffre.saisie(z, q), alerte = el('p.alerte', c); alerte.setAttribute('aria-live', 'polite');
+      const z = el('div.reponse', c), S = Coffre.saisie(z, q), alerte = el('p.alerte', c); alerte.setAttribute('aria-live', 'polite'); if (repris) { alerte.textContent = 'Combat repris là où tu l\'avais laissé.'; repris = false; }
+      const montreInd = () => c.insertBefore(el('div.indice', null, q.indice), alerte);
       const bas = el('div.bas', c), g1 = el('div.bas-g', bas), v = el('button.btn', bas, 'Attaquer !');
-      if (q.indice) { const b = el('button.btn.tertiaire', g1, 'Indice'); b.addEventListener('click', () => { b.remove(); const n = el('div.indice', null, q.indice); c.insertBefore(n, alerte); x.indice = 1; son('clic'); }); }
-      if (E.inv.passe && q.indice) { const b = el('button.btn.tertiaire', g1, `Antisèche (${E.inv.passe})`); b.addEventListener('click', () => { if (!clos && J.utilise('passe')) { g1.querySelectorAll('button').forEach(z => { if (/^(Indice|Antisèche)/.test(z.textContent)) z.remove(); }); c.insertBefore(el('div.indice', null, q.indice), alerte); son('clic'); } }); }
+      if (q.indice && (x.indice || x.anti)) montreInd();
+      else if (q.indice) { const b = el('button.btn.tertiaire', g1, 'Indice'); b.addEventListener('click', () => { g1.querySelectorAll('button').forEach(z => { if (/^(Indice|Antisèche)/.test(z.textContent)) z.remove(); }); montreInd(); x.indice = 1; garde(x); sauve(); son('clic'); }); }
+      if (E.inv.passe && q.indice && !x.indice && !x.anti) { const b = el('button.btn.tertiaire', g1, `Antisèche (${E.inv.passe})`); b.addEventListener('click', () => { if (!clos && J.utilise('passe')) { g1.querySelectorAll('button').forEach(z => { if (/^(Indice|Antisèche)/.test(z.textContent)) z.remove(); }); montreInd(); x.anti = 1; garde(x); sauve(); son('clic'); } }); }
       const sais = el('button.btn.tertiaire', g1, 'Je ne sais pas'); let clos = false;
       const finir = r => {
         clos = true; S.bloque(r); bas.remove(); alerte.remove();
@@ -961,9 +988,9 @@ Coffre.videos = {
         if (bon) { E.serie++; E.best = Math.max(E.best, E.serie); justes++; }
         /* Presque : aucun cœur perdu, mais la question revient jusqu'à être juste */
         else if (moyen) file.splice(Math.min(2, file.length), 0, { i: x.i, essai: x.essai + 1 });
-        else { E.serie = 0; ratees++; rates.push(q); majC(); file.splice(Math.min(2, file.length), 0, { i: x.i, essai: x.essai + 1 }); }
+        else { E.serie = 0; ratees++; rates.push(q); ratesK.push([x.i, g]); majC(); file.splice(Math.min(2, file.length), 0, { i: x.i, essai: x.essai + 1 }); }
         const gemmes = rejoue ? 0 : (bon ? 3 + (E.serie >= 3 ? 2 : 0) : 0) * double; pris += gemmes;
-        const valeur = gain, dejaQ = gains[x.i] || 0, rec = (E.q[l.id] || [])[x.i] || 0; if (gain) { gains[x.i] = Math.max(gain, dejaQ); gain = Math.max(rec, gains[x.i]) - Math.max(rec, dejaQ); } sauve(); son(bon ? 'juste' : moyen ? 'presque' : 'faux');
+        const valeur = gain, dejaQ = gains[x.i] || 0, rec = (E.q[l.id] || [])[x.i] || 0; if (gain) { gains[x.i] = Math.max(gain, dejaQ); gain = Math.max(rec, gains[x.i]) - Math.max(rec, dejaQ); } garde(null); sauve(); son(bon ? 'juste' : moyen ? 'presque' : 'faux');
         if (scene) scene.reponse(r.statut, { serie: E.serie, critique: bon && E.serie >= 3, gemmes, restants: file.length });
         const k = el('div.corrige.' + r.statut, c); const t = el('div.verdict', k);
         el('strong', t, bon ? Coffre.hasard(g).choix(['Exact.', 'Bien joué.', 'Verrou débloqué.', 'Impeccable.']) : moyen ? 'Presque.' : r.passe ? 'Pas grave, regarde.' : 'Pas cette fois.');
@@ -978,7 +1005,7 @@ Coffre.videos = {
       };
       const valide = () => {
         if (clos) return; const d = S.lire(); if (d == null) { alerte.textContent = q.type === 'qcm' ? 'Choisis une réponse d\'abord.' : 'Il manque une réponse.'; return; }
-        const r = Coffre.verif.corrige(q, d); if (r.statut === 'illisible') { alerte.textContent = `Je n'arrive pas à lire ta réponse (${r.message}). Réécris-la, ça ne compte pas comme une erreur.`; son('presque'); return; } finir(r);
+        const r = Coffre.verif.corrige(q, d); if (r.statut === 'simplifie') { alerte.textContent = r.message; son('presque'); return; } if (r.statut === 'illisible') { alerte.textContent = `Je n'arrive pas à lire ta réponse (${r.message}). Réécris-la, ça ne compte pas comme une erreur.`; son('presque'); return; } finir(r);
       };
       v.addEventListener('click', valide); sais.addEventListener('click', () => finir({ statut: 'faux', passe: 1 }));
       z.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.stopPropagation(); valide(); } });
@@ -987,7 +1014,7 @@ Coffre.videos = {
     J._pose = (i, g) => pose({ i, essai: 0 }, g);
     /* Trop d'erreurs : rien n'est gagné, on relit la technique puis on recommence avec d'autres questions */
     const defaite = () => {
-      const N = (l.etapes || []).length; if (!s.fini) { s.e = Math.min(s.e, N); s.q = []; } E.serie = 0; sauve(); if (scene) scene.detruit(); son('faux');
+      const N = (l.etapes || []).length; if (!s.fini) { s.e = Math.min(s.e, N); s.q = []; } E.serie = 0; delete E.c[l.id]; sauve(); if (scene) scene.detruit(); son('faux');
       const p = page('p-bilan.p-defaite'); barre(p, m, l, 0); const c = el('section.fiche.bilan', p); el('p.surtitre', c, 'Combat perdu'); el('h2', c, m.id === 6 ? 'Le Baron tient encore debout' : 'L\'adversaire tient encore debout');
       el('p', c, `Trois erreurs, c'est une de trop. ${l.retenir ? 'Relis la technique et prends ta revanche' : 'Relis les corrigés et prends ta revanche'} : les valeurs changeront.`);
       rates.forEach(q => { const d = el('details.rate', c); el('summary', d, 'Revoir le corrigé'); el('div.texte', d, q.enonce); el('div.texte', d, q.corrige); });
@@ -995,7 +1022,7 @@ Coffre.videos = {
       pl.addEventListener('click', () => { son('clic'); J.carte(); }); b.addEventListener('click', () => { son('clic'); J.lecon(l.id, l.retenir ? N : N + 1); }); b.focus({ preventScroll: true }); J._auto = () => { b.click(); return true; };
     };
     const bilan = () => {
-      Object.keys(gains).forEach(i => { gagnes += gagneQ(m, l, +i, gains[i]); }); J.butin(pris); if (double > 1) J.utilise('double'); if (!s.fini) s.q = res; s.fini = 1; s.e = (l.etapes || []).length + 1; delete s.rejoue; son('lecon'); sauve();
+      Object.keys(gains).forEach(i => { gagnes += gagneQ(m, l, +i, gains[i]); }); J.butin(pris); if (double > 1) J.utilise('double'); if (!s.fini) s.q = res; s.fini = 1; s.e = (l.etapes || []).length + 1; delete s.rejoue; delete E.c[l.id]; son('lecon'); sauve();
       const p = page('p-bilan'); barre(p, m, l, 1); if (scene) { p.appendChild(scene.el); scene.fin(); nettoie = () => scene.detruit(); } const c = el('section.fiche.bilan', p); el('p.surtitre', c, m.id === 6 ? 'Le banquier est vaincu' : 'Adversaire vaincu'); el('h2', c, l.titre);
       const vl = J.vpLecon(l.id), vm = J.vpMax(l); el('p.grand', c, `${vl} VP sur ${vm}`);
       el('p', c, (vl >= vm ? 'ACE ! Impossible de faire mieux.' : ratees ? `${justes} réussie${justes > 1 ? 's' : ''}, ${ratees} ratée${ratees > 1 ? 's' : ''}. Il reste ${vm - vl} VP à prendre ici : tu peux rejouer, seul ton record compte.` : `Combat gagné. Il reste ${vm - vl} VP à prendre ici si tu rejoues.`) + (rejoue && gagnes ? ` Tu viens de gagner ${gagnes} VP de plus.` : '') + (pris ? ` Et ${pris} diamants en poche.` : ''));
@@ -1004,7 +1031,7 @@ Coffre.videos = {
       const b = el('button.btn', bas, 'Continuer');
       b.addEventListener('click', () => { son('clic'); if (Coffre.mini && m.id !== 6 && !E.m[l.id]) return J.mini(l.id); if (rejoue) return J.carte(); apresLecon(m, l); }); b.focus({ preventScroll: true }); J._auto = () => { b.click(); return true; };
     };
-    suivante();
+    if (G && G.x) pose(Object.assign({}, G.x)); else suivante();
   };
   J.apresCle = m => { if (J.arcadeExiste(m.id) && !J.arcadeFinie(m.id)) J.arcade(m.id); else J.carte(); };
   J.arcade = id => {
@@ -1015,7 +1042,7 @@ Coffre.videos = {
       suite: () => { const n = J.prochaine(); if (!deja && n) J.lecon(n[1].id); else J.carte(); } }) || null;
   };
   J.cle = m => { ici = null; UI.cle(page('p-cle'), J, m); };
-  J.instantane = (id, i, g) => { const [m, l] = trouve(id); questions(m, l, { q: [], rejoue: 1, e: 9 }); J._pose(i, g); };
+  J.instantane = (id, i, g) => { const [m, l] = trouve(id); questions(m, l, { q: [], rejoue: 1, e: 9, libre: 1 }); J._pose(i, g); };
   J.demarre = () => { app = document.getElementById('app'); charge();
     /* Une touche gardée enfoncée ne valide pas les écrans à la chaîne */
     window.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.tagName === 'BUTTON') e.preventDefault(); }, true);
@@ -1420,7 +1447,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const c = el('div.u-regles', p); el('p.u-butin', c, 'Le butin'); el('h1', c, 'Jusqu\'à 3 650 VP pour toi');
     const ul = el('ul', c); [['VP', 'Gagne des VP', 'en battant les gardes et en traversant les passages. Une réponse juste du premier coup rapporte le maximum.'], [UI.etoiles(1, 1), 'Gagne des étoiles', 'dans les mini-jeux, jusqu\'à 3 à chaque fois. Elles décident du plus gros lot que tu peux encaisser.'], [UI.DIAMANT, 'Ramasse des diamants', 'pour t\'équiper pendant la phase d\'achat.']].forEach(([i, a, b]) => { const l = el('li', ul), x = el('span.u-reg-i', l); x.innerHTML = i; const d = el('p', l); el('b', d, a + ' '); d.append(b); });
     UI.cagnotte(c, J);
-    el('p', c, 'Il te faut les VP <b>et</b> les étoiles d\'un palier pour le gagner. <b>3 cœurs par niveau :</b> à la troisième erreur, tu recommences le niveau. Tu peux tout rejouer, seul ton record compte.');
+    el('p', c, 'Il te faut les VP <b>et</b> les étoiles d\'un palier pour le gagner. <b>3 cœurs par niveau :</b> à la troisième erreur, tu recommences le niveau. Quitter un combat ne rend pas les cœurs : tu le reprends là où tu l\'avais laissé. Tu peux tout rejouer, seul ton record compte.');
     const b = bouton(c, 'btn.u-gros', 'Compris, on y va', suite);
     b.focus({ preventScroll: true }); J._auto = () => { b.click(); return true; };
   };
@@ -1498,9 +1525,9 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       const L = [...texte]; L.forEach((c, i) => { const t = document.createElement('span'); t.className = 'u-tuile' + (c === ' ' ? ' vide' : ''); t.textContent = c === ' ' ? '\u00a0' : c; t.style.animationDelay = `${(direct ? 0 : .5) + i * .09}s`; bo.appendChild(t); });
       const act = () => el('div.u-ligne-code', r);
       if (E.bon) {
-        const B = E.bon, dl = el('dl.u-bilan', r); [['VP gagnés', nb(B.vp)], ['Étoiles', `${B.et} sur ${C.ETOILES}`], ['Temps', duree(B.min * 60)], ['Date', new Date(B.t).toLocaleDateString('fr-FR')]].forEach(([a, b]) => { const d = el('div', dl); el('dt', d, a); el('dd', d, b); });
+        const B = E.bon, dl = el('dl.u-bilan', r); [['VP gagnés', nb(B.vp)], ['Étoiles', `${B.et} sur ${C.ETOILES}`], ['Temps', duree(B.min * 60)], ['Date', new Date(B.t).toLocaleDateString('fr-FR')], ['Partie n°', C.numero(B.n)]].forEach(([a, b]) => { const d = el('div', dl); el('dt', d, a); el('dd', d, b); });
         const v = el('p.u-valide', r); el('span', v, 'Code de validation'); el('b', v, B.code);
-        el('p.u-envoie', r, 'Fais une capture d\'écran de ce bon et envoie-la à la personne qui t\'a offert le jeu. C\'est elle qui te donnera ta carte.');
+        el('p.u-envoie', r, 'Fais une capture d\'écran de ce bon et envoie-la à la personne qui t\'a offert le jeu. C\'est elle qui te donnera ta carte. Une partie donne un seul bon.');
         const m = el('p.u-msg', r); m.setAttribute('aria-live', 'polite'); const l = act(), bc = el('button.btn', l, 'Copier le bon');
         bc.addEventListener('click', async () => { const ok = await copie(`Le Coffre : j'ai gagné ${texte} ! (${B.vp} VP, ${B.et} étoiles) Code de validation : ${B.code}`); m.textContent = ok ? 'Bon copié, tu peux le coller dans un message.' : 'La copie est bloquée ici. Fais plutôt une capture d\'écran.'; son('clic'); });
         bouton(l, 'btn.second', 'Retour au plan', J.carte);
@@ -1807,9 +1834,15 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
   const { F, M } = Coffre, t = String.raw, A = Coffre._arc = Coffre._arc || {};
   const d = v => '$' + F.n(v) + '$';
   /* Bonne valeur, puis erreurs classiques, puis voisins si besoin : toujours 3 valeurs distinctes */
+  /* La bonne valeur est aussi souvent la plus petite, celle du milieu ou la plus grande : viser « au milieu » ne rapporte rien.
+     On tire son rang, puis on prend les pièges de chaque côté, complétés par leur reflet ou par des voisins */
+  const range = (r, bon, pieges, plus, permis) => {
+    const bas = [], haut = [], aj = v => { v = v === 0 ? 0 : v; if (Number.isFinite(v) && Math.abs(v - bon) > 1e-9 && permis(v)) { const L = v < bon ? bas : haut; if (!L.some(w => Math.abs(w - v) < 1e-9)) L.push(v); } };
+    r.melange(pieges).forEach(aj); plus.forEach(aj); const k = Math.min(Math.max(r.ent(0, 2), 2 - haut.length), bas.length); return [bon, ...bas.slice(0, k), ...haut.slice(0, 2 - k)];
+  };
   const trio = (r, bon, pieges) => {
-    const s = [bon], aj = v => { if (s.length < 3 && Number.isFinite(v) && !s.some(w => Math.abs(w - v) < 1e-9)) s.push(v === 0 ? 0 : v); };
-    r.melange(pieges).forEach(aj); for (let k = 1; s.length < 3; k++) r.melange([bon + k, bon - k]).forEach(aj); return s;
+    const pos = bon >= 0 && pieges.every(v => !(v < 0)), g = Math.abs(bon), pas = g < 12 ? [1, 2, 3] : g < 60 ? [1, 2, 4, 10] : [2, 10, 20];
+    return range(r, bon, pieges, [...r.melange([...pieges.map(v => 2 * bon - v).filter(v => Math.abs(v - bon) <= Math.max(6, g)), ...pas.flatMap(k => [bon + k, bon - k])]), ...[1, 2, 3].flatMap(k => [bon + k, bon - k])], v => !pos || v >= 0);
   };
   const pose = (r, type, p, enonce, valeurs, corrige, plus) => {
     const o = r.melange([0, 1, 2]), f = (plus && plus.fmt) || d;
@@ -1817,8 +1850,8 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
   };
   /* Trois probabilités distinctes, entre 0 et 1 */
   const rd = x => Math.round(x * 1e6) / 1e6, trioP = (r, bon, pieges) => {
-    const s = [rd(bon)], aj = v => { v = rd(v); if (s.length < 3 && v > 0 && v < 1 && !s.some(w => Math.abs(w - v) < .004)) s.push(v); };
-    r.melange(pieges).forEach(aj); for (let k = 1; s.length < 3 && k < 9; k++) r.melange([bon + k / 10, bon - k / 10]).forEach(aj); return s;
+    const b = rd(bon), P = pieges.map(rd).filter((v, i, L) => Math.abs(v - b) > .004 && !L.slice(0, i).some(w => Math.abs(w - v) < .004)), pas = b * 10 % 1 < 1e-6 || b < .1 || b > .9 ? [.1, .2, .3] : [.04, .1, .2], pt = b < .1 || b > .9 ? [.01, .02, .03] : [];
+    return range(r, b, P, r.melange([...pas, ...pt].flatMap(k => [rd(b + k), rd(b - k)])), v => v > .004 && v < .996);
   };
   /* Trois listes distinctes (vecteurs, coefficients de polynômes) */
   const trioL = (r, bon, pieges, autre) => {
@@ -2281,7 +2314,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
 
   const creeP = (n, graine, tir) => {
     const r = Coffre.hasard(graine), W = batit(n, r), P = { n, r, W, t: 0, def: A.niveaux[n] };
-    P.barriere = t => { let m = 1e9; for (const d of W.duels) { if (d.t === 'boss' ? !d.mort : (!d.res || (d.t === 'machine' && t < d.tRes + 1))) { m = d.bar; break; } } return m; };
+    P.barriere = t => { let m = 1e9; for (const d of W.duels) { if (d.t === 'boss' ? !d.mort : (!d.res || (d.t === 'machine' && t < d.tRes + 1))) { m = d.bar; break; } } for (const p of W.portes) if (!p.res) { m = Math.min(m, p.x1 - 17); break; } return m; };
     P.heros = () => ({ x: 130, y: 0, vx: 0, vy: 0, dir: 1, sol: true, sur: null, coy: 0, tamp: 0, saute: 0, inv: 0 });
     /* Avance l'héroïne d'un pas. k = {g, d, s (saut tenu), sp (saut pressé)} ; renvoie 's' si elle saute */
     P.bouge = (h, k, t) => {
@@ -4933,7 +4966,7 @@ Coffre.scenario = {
           const [b, d] = r.choix([[2, 3], [3, 4], [2, 5], [3, 5], [4, 6], [4, 5]]), a = r.ent(1, b - 1), c = r.ent(1, d - 1), m = b * d / F.pgcd(b, d), moins = r.reel() < .5 ? -1 : 1;
           const n = a * m / b + moins * c * m / d, s = moins < 0 ? '-' : '+', br = (u, v) => t`\dfrac{${u}}{${v}}`, dern = F.frac(n, m), brut = n < 0 ? '-' + br(-n, m) : br(n, m);
           return {
-            type: 'nombre', enonce: t`Calcule $${br(a, b)} ${s} ${br(c, d)}$.`, reponse: n + '/' + m,
+            type: 'nombre', simple: 1, enonce: t`Calcule $${br(a, b)} ${s} ${br(c, d)}$.`, reponse: n + '/' + m,
             indice: t`Mets les deux fractions sur le dénominateur $${m}$.`,
             corrige: t`<p>On met tout sur le dénominateur commun $${m}$.</p>$$${br(a, b)} = ${br(a * m / b, m)} \qquad ${br(c, d)} = ${br(c * m / d, m)}$$<p>On calcule avec les numérateurs, le dénominateur ne bouge pas.</p>$$${br(a * m / b, m)} ${s} ${br(c * m / d, m)} = ${brut}${brut === dern ? '' : ' = ' + dern}$$`
           };
@@ -4941,7 +4974,7 @@ Coffre.scenario = {
         r => {
           const a = r.ent(2, 12), b = r.ent(2, 5), d = r.ent(1, 5), k = r.ent(2, 4), c = d + k, m = r.reel() < .5, R = m ? a - b * k * k : a + b * k * k, s = m ? '-' : '+';
           return {
-            type: 'nombre', enonce: t`Calcule $${a} ${s} ${b} \times (${c} - ${d})^2$.`, reponse: R,
+            type: 'nombre', simple: 1, enonce: t`Calcule $${a} ${s} ${b} \times (${c} - ${d})^2$.`, reponse: R,
             indice: 'Parenthèses, puis carré, puis multiplication. L\'addition ou la soustraction vient en dernier.',
             corrige: t`<p>Dans l'ordre : parenthèses, carré, multiplication, et enfin ${m ? 'soustraction' : 'addition'}.</p>$$\begin{aligned}${a} ${s} ${b} \times (${c} - ${d})^2 &= ${a} ${s} ${b} \times ${k}^2\\ &= ${a} ${s} ${b} \times ${k * k}\\ &= ${a} ${s} ${b * k * k} = ${F.n(R)}\end{aligned}$$`
           };
@@ -4949,7 +4982,7 @@ Coffre.scenario = {
         r => {
           const a = r.ent(3, 6), b = r.ent(2, 5), c = r.ent(2, a + b - 2), k = r.ent(2, 5), n = a + b - c;
           return {
-            type: 'expression', variable: 'x', enonce: t`Écris le plus simplement possible, pour $x \neq 0$ : $$\frac{${k}x^{${a}} \times x^{${b}}}{x^{${c}}}$$`, reponse: `${k}x^${n}`,
+            type: 'expression', variable: 'x', simple: 1, enonce: t`Écris le plus simplement possible, pour $x \neq 0$ : $$\frac{${k}x^{${a}} \times x^{${b}}}{x^{${c}}}$$`, reponse: `${k}x^${n}`,
             indice: 'On additionne les exposants quand on multiplie, on les soustrait quand on divise.',
             corrige: t`<p>En haut, les exposants s'additionnent : $x^{${a}} \times x^{${b}} = x^{${a} + ${b}} = x^{${a + b}}$.</p><p>On divise par $x^{${c}}$, donc on soustrait $${c}$ : $${a + b} - ${c} = ${n}$. Le $${k}$ ne bouge pas.</p>$$\frac{${k}x^{${a + b}}}{x^{${c}}} = ${k}x^{${n}}$$<p>Au clavier : ${k}x^${n}.</p>`
           };
@@ -5455,7 +5488,7 @@ Coffre.scenario = {
           r => {
             const b = r.entNZ(-7, 7), c = r.ent(1, 9);
             return {
-              type: 'expression', variable: 'n', enonce: t`Pour tout $n$, $u_n = ${F.poly([1, b, c], 'n')}$. Calcule et simplifie $u_{n+1} - u_n$.`, avant: '$u_{n+1} - u_n =$', reponse: `2n+(${1 + b})`,
+              type: 'expression', variable: 'n', simple: 1, enonce: t`Pour tout $n$, $u_n = ${F.poly([1, b, c], 'n')}$. Calcule et simplifie $u_{n+1} - u_n$.`, avant: '$u_{n+1} - u_n =$', reponse: `2n+(${1 + b})`,
               indice: t`Pour $u_{n+1}$, remplace chaque $n$ par $(n+1)$. Rappel : $(n+1)^2 = n^2 + 2n + 1$.`,
               corrige: t`<p>On remplace $n$ par $n+1$, puis on développe :</p>$$u_{n+1} = (n+1)^2 ${coef(b)}(n+1) + ${c} = ${F.poly([1, 2 + b, 1 + b + c], 'n')}$$<p>On soustrait $u_n$ : les $n^2$ et le $${c}$ s'en vont.</p>$$u_{n+1} - u_n = (${F.poly([1, 2 + b, 1 + b + c], 'n')}) - (${F.poly([1, b, c], 'n')}) = ${F.poly([2, 1 + b], 'n')}$$`
             };
@@ -5875,12 +5908,12 @@ Coffre.scenario = {
           };
         },
         r => {
-          const n = r.ent(2, 5), k = r.ent(2, 4), c = k * (n + 1), x = e => `x^{${e}}`;
+          const n = r.ent(2, 5), k = r.ent(2, 4), c = k * (n + 1), C = r.ent(2, 9), x = e => `x^{${e}}`;
           return {
             type: 'qcm', enonce: t`Laquelle de ces fonctions est une primitive de $f(x) = ${c}${x(n)}$ ?`,
-            choix: [t`$${k}${x(n + 1)} + 7$`, t`$${c}${x(n + 1)}$`, t`$${c * n}${n === 2 ? 'x' : x(n - 1)}$`, t`$${c * (n + 1)}${x(n + 1)}$`], bonne: 0,
+            choix: [t`$${k}${x(n + 1)} + ${C}$`, t`$${c}${x(n + 1)} + ${C}$`, t`$${c * n}${n === 2 ? 'x' : x(n - 1)} + ${C}$`, t`$${k}${x(n)} + ${C}$`], bonne: 0,
             indice: 'Dérive chaque proposition et regarde laquelle redonne $f$.',
-            corrige: t`<p>On dérive $${k}${x(n + 1)} + 7$ : le $7$ disparaît, l'exposant descend.</p>$$${k} \times ${n + 1}${x(n)} = ${c}${x(n)} = f(x)$$<p>Le $+\,7$ ne gêne pas : une primitive est définie à une constante près. À l'inverse, $${c * n}${n === 2 ? 'x' : x(n - 1)}$ est la <i>dérivée</i> de $f$, pas une primitive.</p>`
+            corrige: t`<p>On dérive $${k}${x(n + 1)} + ${C}$ : le $${C}$ disparaît, l'exposant descend.</p>$$${k} \times ${n + 1}${x(n)} = ${c}${x(n)} = f(x)$$<p>Le $+\,${C}$ ne gêne pas : une primitive est définie à une constante près. À l'inverse, $${c * n}${n === 2 ? 'x' : x(n - 1)}$ est la <i>dérivée</i> de $f$, pas une primitive.</p>`
           };
         },
         r => {
@@ -6278,11 +6311,14 @@ Coffre.scenario = {
             };
           },
           r => {
-            const a = r.ent(0, 3), b = a + r.ent(2, 5), v = r.ent(2, 9), h = v + r.ent(1, 5);
+            const a = r.ent(0, 3), b = a + r.ent(2, 5), v = r.ent(2, 9), h = r.ent(1, 5), cas = r.ent(0, 2), z = inter(a, b);
+            const D = 'Il y a plus d\'aire sous l\'axe qu\'au-dessus', U = 'Il y a plus d\'aire au-dessus de l\'axe qu\'en dessous', N = 'Il y a autant d\'aire au-dessus de l\'axe qu\'en dessous';
+            const val = ['-' + v, '' + v, '0'][cas], faux = [t`$f(x)$ est négatif partout sur $${z}$`, t`$f(x)$ est positif partout sur $${z}$`, t`$f(x)$ vaut $0$ partout sur $${z}$`][cas];
+            const p = cas === 0 ? h : h + v, m = cas === 0 ? h + v : h, ex = cas === 2 ? t`$${p} - ${p} = 0$` : t`$${p} - ${m} = ${val}$`;
             return {
-              type: 'qcm', enonce: t`On trouve $${I(a, b)} f(x)\,dx = -${v}$. Que peut-on affirmer à coup sûr ?`, bonne: 0,
-              choix: ['Il y a plus d\'aire sous l\'axe qu\'au-dessus', t`$f(x)$ est négatif partout sur $${inter(a, b)}$`, 'Il y a une erreur, une aire est toujours positive', 'La fonction $f$ est décroissante'],
-              corrige: t`<p>L'intégrale est un bilan : aire au-dessus de l'axe moins aire en dessous. Ici le bilan vaut $-${v}$, donc le dessous l'emporte.</p><p>$f$ peut quand même être positive par endroits, par exemple avec $${h - v}$ au-dessus et $${h}$ en dessous : $${h - v} - ${h} = -${v}$. Et rien n'oblige $f$ à descendre : une fonction constante négative donne aussi une intégrale négative.</p>`
+              type: 'qcm', enonce: t`On trouve $${I(a, b)} f(x)\,dx = ${val}$. Que peut-on affirmer à coup sûr ?`, bonne: cas,
+              choix: [D, U, N, faux],
+              corrige: t`<p>L'intégrale est un bilan : aire au-dessus de l'axe moins aire en dessous. Ici le bilan vaut $${val}$, donc ${['le dessous l\'emporte', 'le dessus l\'emporte', 'les deux se compensent exactement'][cas]}.</p><p>Mais $f$ peut changer de signe en route, par exemple avec $${p}$ au-dessus et $${cas === 2 ? p : m}$ en dessous : ${ex}. On ne sait donc rien de $f(x)$ en chaque point.</p>`
             };
           }
         ]
