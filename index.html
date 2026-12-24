@@ -46,6 +46,7 @@ button,.carte,a{-webkit-tap-highlight-color:transparent}button{touch-action:mani
 .verdict .vies{font-size:22px;margin-left:12px}.u-dort{position:fixed;inset:0;z-index:9999;background:#1e2a2aee;display:grid;place-items:center;padding:20px}.u-dort>div{background:var(--papier);color:var(--encre);padding:24px 28px;border-radius:10px;max-width:460px}
 .mini-pause .mini-ban,.mini-pause .arc-etiquettes{visibility:hidden}
 @media(max-height:480px){.arc-carte.perdu .arc-boutons,.arc-carte.mini-perdu .arc-boutons{position:sticky;bottom:0;background:var(--papier);padding:6px 0;display:flex;gap:10px}}
+u.cle{text-decoration:underline;text-decoration-color:var(--rouge);text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none;font-weight:700}
 
 /* Habillage : affiche de film de casse, aplats et papiers découpés */
 .u-ic{width:1em;height:1.1em;flex:none;vertical-align:-.15em}.u-ic.large{width:1.4em}
@@ -668,6 +669,47 @@ Coffre.videos = {
 };
 
 ;
+/* src/core/40-motscles.js */
+/* Mots clés soulignés dans les cours. Par leçon : une liste par étape, puis celle de la page « à retenir ».
+   Chaque mot est souligné une fois, à sa première apparition, hors formules. outils/motscles.js vérifie qu'ils existent tous. */
+(() => {
+  const M = Coffre.motsCles = {
+    '0.1': [['maintenant'], ['égalité vraie', 'à gauche', 'à droite'], ['le même nombre', 'puissance'], ['parenthèses', 'puissances', 'même dénominateur', 'on divise']],
+    '0.2': [['image', 'antécédent'], ['pente', 'on monte', 'hauteur au départ'], ['image', 'antécédents', 'pente', 'divisé']],
+    '1.1': [['liste de nombres', 'indice', 'rang'], ['arithmétique', 'ajoutant', 'raison'], ['raison', 'sauts'], ['rang', 'arithmétique', 'récurrence', 'explicite']],
+    '1.2': [['ajoute', 'arithmétique', 'double', 'multiplie', 'géométrique'], ['multiplie', 'Répéter'], ['Augmenter', 'coefficient multiplicateur', 'baisse', 'plus petit'], ['géométrique', 'Hausse', 'Baisse', 'multiplie']],
+    '1.3': [['deuxième escalier identique', 'retourne'], ['arithmétique', 'même hauteur', 'moyenne'], ['triple', 'les deux lignes'], ['nombre de termes', 'premier terme', 'piège']],
+    '1.4': [['différence', 'positive', 'négative', 'croissante', 'décroissante'], ['arithmétique', 'géométrique', 'signe'], ['signe', 'croissante', 'décroissante', 'alternent']],
+    '1.5': [['se rapprochent', 'limite'], ['s\'envolent', 'vers', 'oscillent', 'infini'], ['ne bouge plus', 'point fixe'], ['limite', 'se rapprochent', 'converge', 'point fixe']],
+    '2.1': [['sécante', 'deux points', 'pente'], ['tangente', 'nombre dérivé', 'positif', 'négatif'], ['taux de variation', 'nombre dérivé', 'pente de la tangente', 'vitesse']],
+    '2.2': [['pente', 'dérivée'], ['égale à sa propre pente'], ['positive', 'monte', 'négative', 'descend'], ['terme par terme', 'il reste', 'toujours positif', 'exposant', 'en changeant de signe']],
+    '2.3': [['primitive', 'dérivée'], ['la même pente', 'condition'], ['primitive', 'constante', 'condition', 'dérive ta réponse']],
+    '3.1': [['aire', 'rectangles', 'largeur', 'hauteur'], ['intégrale', 'bornes'], ['trapèze', 'la même aire'], ['intégrale', 'aire', 'rectangle', 'triangle', 'trapèze']],
+    '3.2': [['aire', 'accumulée'], ['primitive', 'moins'], ['primitive', 'borne du haut', 'soustraire']],
+    '3.3': [['négatives', 'retirée', 'bilan'], ['s\'additionnent', 'relation de Chasles'], ['égales', 'paire', 'opposées', 'impaire'], ['au-dessus', 'en dessous', 'Chasles', 'Linéarité', 'paire', 'impaire']],
+    '3.4': [['celle du dessus', 'moins', 'celle du dessous'], ['se croisent', 'couper'], ['au-dessus', 'points d\'intersection', 'dessus moins dessous']],
+    '3.5': [['sa forme', 'pas sa quantité'], ['dépasse', 'creux'], ['valeur moyenne', 'divisée', 'la même aire']],
+    '4.1': [['matrice', 'ligne', 'colonne', 'case par case'], ['machine', 'point', 'ligne', 'colonne'], ['première colonne', 'deuxième'], ['matrice', 'ligne', 'colonne', 'case par case', 'chaque ligne fois la colonne']],
+    '4.2': [['ligne fois colonne'], ['de droite à gauche', 'identité'], ['ligne', 'colonne', 'l\'ordre compte', 'ne change rien']],
+    '4.3': [['déterminant', 'aire'], ['alignées', 'écrase', 'retourné'], ['déterminant', 'aire', 'alignées', 'retourné']],
+    '4.4': [['inverse', 'départ'], ['coefficients', 'inconnues', 'résultats'], ['inverse', 'il n\'y a pas d\'inverse', 'unique', 'à gauche']],
+    '5.1': [['ligne', 'colonne', 'trois produits'], ['diagonale', 'triangulaire supérieure'], ['trois produits', 'Triangulaire supérieure', 'Triangulaire inférieure', 'Diagonale', 'identité']],
+    '5.2': [['première ligne', 'barre', 'signes'], ['descendent', 'soustrait', 'remontent'], ['triangulaire'], ['première ligne', 'descendent', 'moins', 'produit de la diagonale', 'déterminant nul']],
+    '5.3': [['triangulaire', 'toute seule'], ['un multiple', 'zéros sous la diagonale'], ['inverse', 'une seule case fausse'], ['Pivot de Gauss', 'zéros sous la diagonale', 'remonte', 'inverse']]
+  };
+  Coffre.souligne = (id, k, txt, absents) => {
+    if (!txt || !M[id] || !M[id][k]) return txt;
+    const P = String(txt).split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]+>)/), pris = P.map(() => []);
+    M[id][k].forEach(mot => {
+      const re = new RegExp('(?<![\\p{L}])' + mot + '(?![\\p{L}])', 'u');
+      for (let i = 0; i < P.length; i += 2) { const m = re.exec(P[i]); if (m && !pris[i].some(([a, b]) => m.index < b && m.index + mot.length > a)) { pris[i].push([m.index, m.index + mot.length]); return; } }
+      if (absents) absents.push(mot);
+    });
+    return P.map((s, i) => { pris[i].sort((a, b) => b[0] - a[0]).forEach(([a, b]) => { s = s.slice(0, a) + '<u class="cle">' + s.slice(a, b) + '</u>' + s.slice(b); }); return s; }).join('');
+  };
+})();
+
+;
 /* src/core/40-saisie.js */
 /* Zones de réponse : chaque type rend { lire(), remplir(solution), bloque(res), focus() } */
 (() => {
@@ -849,7 +891,7 @@ Coffre.videos = {
   const avance = (l, s, k) => { if (!s.rejoue) s.e = Math.max(s.e, k); sauve(); J.lecon(l.id, k); };
   const etape = (m, l, s, k, N) => {
     const e = l.etapes[k], p = page('p-lecon'); barre(p, m, l, k / (N + 1));
-    const c = el('section.fiche', p); el('p.surtitre', c, N > 1 ? `Repérage, ${k + 1} sur ${N}` : 'Repérage'); if (e.titre) el('h2', c, e.titre); el('div.texte', c, e.texte);
+    const c = el('section.fiche', p); el('p.surtitre', c, N > 1 ? `Repérage, ${k + 1} sur ${N}` : 'Repérage'); if (e.titre) el('h2', c, e.titre); el('div.texte', c, Coffre.souligne(l.id, k, e.texte));
     const z = el('div.manip', c), but = el('p.mission', c); el('b', but, 'Mission : '); el('span', but, e.but);
     const ret = el('div.retour', c); ret.setAttribute('aria-live', 'polite'); videos(c, e.video);
     const bas = el('div.bas', c), montre = el('button.btn.tertiaire', bas, 'Montre-moi'), suite = el('button.btn', bas, 'Continuer'); suite.disabled = true;
@@ -863,7 +905,7 @@ Coffre.videos = {
   };
   const retenir = (m, l, s, N) => {
     const p = page('p-lecon'); barre(p, m, l, N / (N + 1)); const c = el('section.fiche.retenir', p);
-    el('p.surtitre', c, 'Le plan, à garder en tête'); el('h2', c, l.titre); el('div.texte', c, l.retenir); videos(c, l.video);
+    el('p.surtitre', c, 'Le plan, à garder en tête'); el('h2', c, l.titre); el('div.texte', c, Coffre.souligne(l.id, N, l.retenir)); videos(c, l.video);
     const bas = el('div.bas', c), re = el('button.btn.tertiaire', bas, 'Revoir la manipulation'), b = el('button.btn', bas, 'Passer à l\'action');
     re.addEventListener('click', () => J.lecon(l.id, 0)); b.addEventListener('click', () => { son('clic'); avance(l, s, N + 1); }); b.focus({ preventScroll: true }); J._auto = () => { b.click(); return true; };
   };
