@@ -189,6 +189,8 @@ button,.carte,a{-webkit-tap-highlight-color:transparent}button{touch-action:mani
 .u-reg-i{flex:0 0 46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--nuit);color:var(--laiton);font:16px var(--titre)}.u-reg-i svg{width:26px;height:26px}.u-petit{font-size:14px;color:#575644}.u-regles .btn{border:3px solid var(--encre);box-shadow:4px 5px 0 var(--encre)}
 .u-valide{display:inline-flex;flex-direction:column;align-items:center;margin:6px 0;padding:8px 22px;background:#fffbf1;border:3px dashed var(--encre);border-radius:8px}.u-valide b{font:700 clamp(20px,3.4vw,30px) ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap}.u-envoie{max-width:36em;text-align:center;font-weight:700;margin:8px auto}.u-revele .u-cagnotte{margin:8px auto}.u-revele [hidden]{display:none}.u-revele .u-confirme{text-align:center}.u-revele .u-confirme .u-ligne-code{justify-content:center}
 @media(max-width:640px){.u-paliers{gap:4px}.u-paliers li{padding:5px 2px 4px;border-width:2px}.u-paliers b{font-size:14px}.u-pal-e{font-size:13px}.u-pal-j{margin:0 4px}.u-regles ul:not(.u-paliers)>li{font-size:16px}.u-cag-t p{font-size:16px}}
+.p-bilan .fiche.bilan .bas .btn.tertiaire{background:#fffbf1;color:var(--encre);border:3px solid var(--encre);box-shadow:none;text-decoration:none}
+@media(max-width:640px){.bilan .grand{font-size:34px}}
 
 .arc{position:fixed;inset:0;overflow:hidden;background:var(--encre);z-index:20;user-select:none;-webkit-user-select:none;touch-action:none;font-family:var(--txt)}.arc [hidden]{display:none!important}
 .arc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.arc p{margin:0}
@@ -901,7 +903,7 @@ Coffre.videos = {
       const deja = J.mondeFini(m); s.fini = 1; s.e = (l.etapes || []).length + 1; delete s.rejoue; son('lecon'); sauve();
       const p = page('p-bilan'); barre(p, m, l, 1); if (scene) { p.appendChild(scene.el); scene.fin(); nettoie = () => scene.detruit(); } const c = el('section.fiche.bilan', p); el('p.surtitre', c, m.id === 6 ? 'Le banquier est vaincu' : 'Adversaire vaincu'); el('h2', c, l.titre);
       const vl = J.vpLecon(l.id), vm = J.vpMax(l); el('p.grand', c, `${vl} VP sur ${vm}`);
-      el('p', c, (vl >= vm ? 'ACE ! Impossible de faire mieux.' : ratees ? `${justes} réussies, ${ratees} ratées. Il reste ${vm - vl} VP à prendre ici : tu peux rejouer, seul ton record compte.` : `Combat gagné. Il reste ${vm - vl} VP à prendre ici si tu rejoues.`) + (rejoue && gagnes ? ` Tu viens de gagner ${gagnes} VP de plus.` : '') + (pris ? ` Et ${pris} diamants en poche.` : ''));
+      el('p', c, (vl >= vm ? 'ACE ! Impossible de faire mieux.' : ratees ? `${justes} réussie${justes > 1 ? 's' : ''}, ${ratees} ratée${ratees > 1 ? 's' : ''}. Il reste ${vm - vl} VP à prendre ici : tu peux rejouer, seul ton record compte.` : `Combat gagné. Il reste ${vm - vl} VP à prendre ici si tu rejoues.`) + (rejoue && gagnes ? ` Tu viens de gagner ${gagnes} VP de plus.` : '') + (pris ? ` Et ${pris} diamants en poche.` : ''));
       if (UI.cagnotte) UI.cagnotte(c, J);
       const bas = el('div.bas', c); if (vl < vm) { const r = el('button.btn.tertiaire', bas, 'Rejouer ce combat'); r.addEventListener('click', () => { son('clic'); J.lecon(l.id, (l.etapes || []).length + 1); }); }
       const b = el('button.btn', bas, 'Continuer');
@@ -1122,7 +1124,7 @@ Coffre.videos = {
     const c = el('div.u-titre', p), h = el('h1', c);
     h.setAttribute('aria-label', 'Le Coffre');
     h.innerHTML = `<span aria-hidden="true"><span class="u-le">Le</span><span class="u-mot">C<svg viewBox="-112 -112 224 224" class="u-o">${volant('#C93A22', '#F4EBD6')}</svg>ffre</span></span>`;
-    el('p.u-accroche', c, 'Un Baron a enfermé une montagne de VP dans son coffre. Force-le, et ce que tu gagnes est pour toi.');
+    el('p.u-accroche', c, 'Un Baron a enfermé une montagne de VP dans son coffre. Force\u2011le, et ce que tu gagnes est pour toi.');
     const act = el('div.u-actions', c);
     if (deja) {
       const b = bouton(act, 'btn.u-gros', 'Continuer', J.carte);
