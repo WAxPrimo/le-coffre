@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2{font-family:
 .jauge{width:130px;height:10px;border-radius:5px;background:var(--trait);overflow:hidden}.jauge i{display:block;height:100%;background:var(--vert);transition:width .4s}
 .fiche{background:var(--papier);border-radius:14px;padding:30px 34px;box-shadow:0 2px 0 var(--trait)}.surtitre{margin:0 0 10px;color:var(--rouge);font-weight:700;font-size:15px}.texte p,.enonce p{margin:.5em 0}.texte{max-width:68ch}.texte ul{padding-left:1.2em}.enonce{font-size:20px;line-height:1.7}
 .manip,.figure{margin:16px 0}.graphe{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px;border:1px solid var(--trait)}.grad{font:13px var(--txt);fill:var(--gris)}.etiq{font-family:var(--txt);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px}
-.poignee{cursor:grab;touch-action:none}.poignee.prise{cursor:grabbing}.poignee:focus{outline:none}.poignee:focus-visible .halo,.poignee:hover .halo{fill-opacity:.35}
+.poignee{display:block;cursor:grab;touch-action:none}.poignee.prise{cursor:grabbing}.poignee:focus{outline:none}.poignee:focus-visible .halo,.poignee:hover .halo{fill-opacity:.35}
 .mission{background:var(--creme);border-radius:10px;padding:12px 16px;margin:14px 0}.mission.faite{background:#dcebdf}.retour{min-height:1.6em}.retour.gagne{color:var(--vert);font-weight:700}
 .bas{display:flex;justify-content:flex-end;gap:12px;margin-top:20px;flex-wrap:wrap}.bas-g{display:flex;gap:8px;margin-right:auto;flex-wrap:wrap}
 .btn{border:0;border-radius:10px;padding:12px 22px;background:var(--vert);color:#fff;font-weight:700;transition:transform .08s,background .15s}.btn:hover{background:var(--nuit)}.btn:active{transform:translateY(2px)}.btn:disabled{background:var(--trait);color:var(--gris);cursor:default}.btn.second{background:#fff;color:var(--encre);border:2px solid var(--encre);padding:8px 16px}.btn.second:hover{background:var(--creme)}.btn.second:disabled{background:var(--trait);border-color:var(--trait);color:var(--gris)}.btn.second.actif{background:var(--encre);color:#fff}.btn.tertiaire{background:none;color:var(--vert);padding:12px 10px;text-decoration:underline;text-underline-offset:4px}
@@ -169,7 +169,7 @@ u.cle{text-decoration:underline;text-decoration-color:var(--rouge);text-decorati
 .u-pl-zone{flex:1;overflow-y:auto;min-height:0;padding:16px 20px;display:grid;gap:14px;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr))}.u-pl-zone.gadget{grid-template-columns:minmax(0,1fr)}
 .u-pl-carte{position:relative;background:var(--papier);border:3px solid var(--encre);border-radius:10px;padding:8px 8px 10px;display:grid;justify-items:center;gap:3px;text-align:center;line-height:1.2;transition:transform .12s}.u-pl-carte:hover{transform:translateY(-3px) rotate(-.6deg)}.u-pl-carte[aria-pressed=true]{background:var(--laiton);box-shadow:5px 6px 0 var(--encre)}.u-pl-carte.portee::before{content:'✓';position:absolute;left:7px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--vert);color:#fff;font-weight:700;line-height:26px}
 .u-pl-vig{width:84px;height:88px}.u-pl-vig.voile{opacity:.92}.u-pl-nom{font-weight:700;font-size:15px}.u-pl-etat{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:5px;color:#3d5a52}.u-pl-carte[aria-pressed=true] .u-pl-etat{color:var(--encre)}.u-pl-etat i{font-style:normal;font-weight:400;margin-left:8px}
-.gadget .u-pl-carte{grid-template-columns:70px minmax(0,1fr) auto;justify-items:start;text-align:left;gap:2px 14px;padding:14px 16px}.u-pl-ico{grid-row:span 2;width:70px}.u-pl-ico svg{width:100%;display:block}.gadget .u-pl-nom{font:20px/1.1 var(--titre)}.gadget .u-pl-txt{grid-column:2/4;grid-row:2;font-size:16px;line-height:1.3}.gadget .u-pl-etat{flex-wrap:wrap}
+.gadget .u-pl-carte{grid-template-columns:70px minmax(0,1fr) auto;justify-items:start;text-align:left;gap:2px 14px;padding:14px 16px}.u-pl-ico{grid-row:span 2;width:70px}.u-pl-ico svg{width:100%;display:block}.gadget .u-pl-nom{font:20px/1.1 var(--titre)}.gadget .u-pl-txt{grid-column:2/4;grid-row:2;font-size:16px;line-height:1.3}.gadget .u-pl-etat{flex-wrap:wrap}@media(max-width:400px),(max-height:480px){.gadget .u-pl-etat{flex-direction:column;align-items:flex-end;gap:0}.gadget .u-pl-etat i{margin:0;font-size:13px}.gadget .u-pl-nom{font-size:17px}}
 .u-pl-caisse{display:flex;align-items:center;gap:14px;padding:14px 20px max(16px,env(safe-area-inset-bottom));border-top:4px solid var(--encre);background:var(--papier)}.u-pl-info{flex:1;min-width:0;line-height:1.3}.u-pl-info b{display:block;font:19px/1.15 var(--titre)}.u-pl-info span{font-size:16px}.u-pl-achat{display:inline-flex;align-items:center;gap:7px}.u-pl-achat.cher{background:#77735c}
 @media(max-width:860px){.u-titre{position:relative;z-index:2}.u-affiche{height:min(46vh,400px)}.u-tete{gap:8px 14px}.u-planque{order:2}.u-outils{order:1;margin-left:auto}.u-chiffres{order:3;width:100%}}
 @media(max-width:860px) and (min-aspect-ratio:1/1),(max-height:480px){.p-planque{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.u-pl-bulle{font-size:14px;padding:6px 12px;top:10px;border-width:3px;max-width:86%}.u-pl-tete{padding:8px 12px 6px;gap:10px}.u-pl-tete h1{font-size:18px}.u-pl-tete .u-magot{font-size:18px;padding:7px 10px}.u-pl-onglets{padding:0 12px}.u-pl-onglet{padding:4px 14px}.u-pl-zone{padding:10px 12px;gap:10px}.u-pl-vig{width:63px;height:66px}.u-pl-caisse{padding:8px 12px 10px}.u-pl-nom,.u-pl-etat{font-size:14px}.gadget .u-pl-carte{padding:8px 10px;grid-template-columns:48px minmax(0,1fr) auto}.u-pl-ico{width:48px}.gadget .u-pl-nom{font-size:16px}.gadget .u-pl-txt{font-size:14px}.u-pl-info b{font-size:16px}.u-pl-info span{font-size:14px}}
@@ -215,7 +215,7 @@ u.cle{text-decoration:underline;text-decoration-color:var(--rouge);text-decorati
 .arc-tactile button{position:absolute;bottom:22px;width:78px;height:78px;border-radius:50%;border:3px solid var(--encre);background:rgba(255,251,241,.82);font-weight:700;font-size:15px;touch-action:none;padding:0}.arc-tactile svg{width:36px;fill:var(--encre)}.arc-t-g{left:18px}.arc-t-d{left:110px}.arc-t-x{right:116px}.arc-tactile .arc-t-s{right:18px;background:var(--laiton);width:88px;height:88px}
 @media(max-width:820px){.arc-panneau{grid-template-columns:1fr;padding:10px 16px}.arc-jetons{justify-content:center}.arc-gemmes{display:none}.arc-enonce{font-size:18px}.arc-jeton{height:72px;min-width:72px}}@media(max-height:560px){.arc-panneau{top:56px;padding:8px 18px}.arc-aide-l{display:none}.arc-jeton{height:68px;min-width:68px}.arc-enonce{font-size:17px}.arc-carte{transform:scale(var(--e,1));padding:14px 26px;gap:8px}}
 .arc-tactile button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.arc-tactile button:active{background:#fff}.arc-tactile .arc-t-s:active{background:#F3C24E}
-@media(max-width:640px){.arc-hud{left:10px;top:10px;width:calc((100% - 20px)/var(--e,1));gap:8px}.arc-coeurs{padding:7px 9px}.arc-coeurs span{width:19px;height:17px}.arc-piste{margin:0 4px;min-width:30px}.arc-piste b:not(.fait){display:none}.arc-bouton{padding:5px 12px}.arc-panneau{padding:10px 12px;width:calc((100% - 20px)/var(--e,1))}.arc-enonce .insec{white-space:normal}.arc-voile{padding:12px}.arc-carte{padding:20px 18px}.arc-carte h2{font-size:28px}.arc-t-d{left:106px!important}.arc-t-x{right:23px!important;bottom:122px!important}}
+@media(max-width:640px){.arc-hud{left:10px;top:10px;width:calc((100% - 20px)/var(--e,1));gap:8px}.arc-coeurs{padding:7px 9px}.arc-coeurs span{width:19px;height:17px}.arc-piste{margin:0 4px;min-width:30px}.arc-piste b:not(.fait){display:none}.arc-bouton{padding:5px 12px}.arc-panneau{padding:10px 12px;width:calc((100% - 20px)/var(--e,1))}.arc-enonce .insec{white-space:normal}.arc-voile{padding:12px}.arc-carte{padding:20px 18px}.arc-carte h2{font-size:28px}.arc-t-d{left:106px!important}}@media(max-width:640px) and (min-height:481px){.arc-t-x{right:23px!important;bottom:122px!important}}
 @media(max-height:480px){.arc-carte{padding:12px 22px;max-height:calc(100vh - 16px);overflow:auto}.arc-carte h2{font-size:26px}.arc-voile{padding:8px}.arc-boutons{flex-direction:row;flex-wrap:wrap;margin-top:2px}.arc-boutons .btn{width:auto;flex:1 1 40%}.arc-grand{font-size:36px}.arc-carte dl{padding:8px 16px}.arc-tactile button{bottom:14px}}
 .tactile .arc-jeton kbd{display:none}.tactile .arc-jeton{box-shadow:none;font-size:18px;height:74px;min-width:74px;padding:0 14px}.tactile .arc-jeton.haut{height:96px;font-size:16px;padding:0 14px}
 @media(max-height:480px){.arc-panneau:not(.bandeau){grid-template-columns:minmax(0,1fr) auto}.arc-panneau .btn{align-self:center}.arc-enonce .insec{white-space:normal}}
@@ -391,7 +391,7 @@ Coffre.tenues = {
 Coffre.gadgets = {
   passe: { nom: 'Antisèche', prix: 25, texte: 'Un indice pendant un combat, sans perdre de VP.' },
   double: { nom: 'Double fond', prix: 20, texte: 'Double les diamants de ton prochain combat.' },
-  coeur: { nom: 'Porte-bonheur', prix: 30, texte: 'Un cœur de plus dans le prochain passage.' }
+  coeur: { nom: 'Porte-bonheur', prix: 30, texte: 'Un cœur de plus dans un passage, jusqu\'à ce que tu le réussisses.' }
 };
 
 ;
@@ -436,7 +436,8 @@ Coffre.gadgets = {
   const NOMS = ['racine', 'infini', 'sqrt', 'inf', 'exp', 'sin', 'cos', 'tan', 'log', 'abs', 'ln', 'pi'];
   const nettoie = s => {
     s = String(s).trim().replace(/[−–—]/g, '-').replace(/[×·⋅∙]/g, '*').replace(/[÷:]/g, '/').replace(/\*\*/g, '^')
-      .replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf').replace(/½/g, '(1/2)').replace(/⁻/g, '^-').replace(/[’]/g, "'");
+      .replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf').replace(/½/g, '(1/2)').replace(/⁻/g, '^-').replace(/[’]/g, "'")
+      .replace(/(\d)\s*,\s*(?=\d)/g, '$1,').replace(/l\s*'\s*infini/gi, 'infini').replace(/^\s*environ\s+/i, '').replace(/(…|\.\.\.)\s*$/, '');
     s = s.replace(/(\^-)?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + (m.startsWith('^-') ? '(-' : '(') + m.replace('^-', '').split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('') + ')');
     const k = Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')); if (k >= 0) s = s.slice(k + 1);
     s = s.replace(/(unit[ée]s?\s*(d'aires?)?|u\.\s*a\.?|\bua\b|euros?|€|cm\^?\(?2?\)?|%)\s*\.?$/i, '').trim();
@@ -456,7 +457,7 @@ Coffre.gadgets = {
         if (v) { t.push({ t: 'v', v }); i++; continue; }
         if (c.toLowerCase() === 'e') { t.push({ t: 'c', v: 'e' }); i++; continue; }
       }
-      throw new Error('« ' + c + ' » non compris');
+      throw new Error('« ' + c + ' » non compris');
     }
     return t;
   };
@@ -485,9 +486,9 @@ Coffre.gadgets = {
         if (T[i] && T[i].t === '(') return ['f', k.v, atome()];
         let a = unaire(); while (T[i] && (T[i].t === 'v' || T[i].t === 'c')) a = ['*', a, puiss()]; return ['f', k.v, a];
       }
-      throw new Error('« ' + k.t + ' » mal placé');
+      throw new Error('« ' + k.t + ' » mal placé');
     };
-    const g = expr(); if (i < T.length) throw new Error('« ' + T[i].t + ' » mal placé'); return g;
+    const g = expr(); if (i < T.length) throw new Error('« ' + T[i].t + ' » mal placé'); return g;
   };
   const evalue = (a, env = {}) => {
     switch (a[0]) {
@@ -520,19 +521,21 @@ Coffre.gadgets = {
   const presque = m => ({ statut: 'presque', message: m }), illisible = m => ({ statut: 'illisible', message: m });
   const lectures = (txt, vars) => { const a = [analyse(txt, vars)]; try { a.push(analyse(txt, vars, true)); } catch (e) { } return a; };
   const unNombre = (txt, rep, tol) => {
+    txt = String(txt).replace(/pour\s*-?\s*cents?\s*$/i, '%');
     let L; try { L = lectures(txt, []).map(a => evalue(a)); } catch (e) {
-      /* « 66 watts », « 16 m/s » : on relit sans l'unité */
+      /* « 66 watts », « 16 m/s » : on relit sans l'unité */
       const m = /^(.*[\d)])\s*[a-zà-ÿ°\/%²³ .]+$/i.exec(String(txt).trim());
       try { if (!m) throw e; L = lectures(m[1], []).map(a => evalue(a)); } catch (_) { return illisible(e.message); }
     }
-    if (/%\s*$/.test(txt)) L = L.concat(L.map(u => u / 100));
-    const v = valeur(rep); if (L.some(u => proche(u, v, tol))) return JUSTE;
+    /* « 29 % » vaut 0,29. « 0,6 % » ne vaut pas 0,6 */
+    const v = valeur(rep); if (/%\s*$/.test(txt)) L = (Number.isInteger(v) ? L : []).concat(L.map(u => u / 100));
+    if (L.some(u => proche(u, v, tol))) return JUSTE;
     if (v !== 0 && L.some(u => proche(u, -v, tol))) return presque('Presque : la valeur est bonne, mais le signe est à revoir.');
     if (isFinite(v) && !Number.isInteger(v) && L.some(u => Math.abs(u - v) <= Math.abs(v) * 0.03)) return presque('Presque : tu es très près, attention à l\'arrondi.');
     return FAUX;
   };
   const uneExpr = (txt, q) => {
-    const v = q.variable || 'x', cst = !!q.constantePres; if (cst) txt = txt.replace(/\+\s*(C|K|cste?|c|k|constante)\s*$/, '');
+    const v = q.variable || 'x', cst = !!q.constantePres; if (cst) txt = Coffre.verif.sansCste(txt);
     let L; try { L = lectures(txt, [v]); } catch (e) { return illisible(e.message); }
     const pts = q.points || (v === 'n' ? [1, 2, 3, 4, 5, 6, 7] : [-2.3, -1.6, -0.7, 0.37, 0.9, 1.21, 1.9, 2.6, 3.3]);
     const R = analyse(q.reponse, [v]);
@@ -563,16 +566,17 @@ Coffre.gadgets = {
     }
   };
   const estSimple = (q, d) => {
-    const s = nettoie(d).replace(/\s+/g, '');
+    const s = nettoie(d).replace(/\s+/g, '').replace(/^\+/, '');
     if (q.type === 'nombre') return !/[+*^(]|\d-|\/.*\//.test(s.replace(/[()]/g, ''));
     const v = q.variable || 'x', n = s.toLowerCase().split(v).length - 1;
-    return n <= 1 && !/\//.test(s) && !/\d\*\(?-?\d/.test(s) && !/\^\(-?\d+[-+*]/.test(v === 'n' ? '' : s);
+    return n <= 1 && !/\//.test(s) && !/\d\*\(?-?\d/.test(s.replace(/\^\(?-?\d+\)?/g, '')) && !/\^\(-?\d+[-+*]/.test(v === 'n' ? '' : s);
   };
   Coffre.verif = {
+    sansCste: s => String(s).replace(/[+-]\s*(C|K|cste?|cte|c|k|const|constante)\s*\.?\s*$/, ''),
     analyse, evalue, latex, valeur, nettoie, normal,
     /* donnee : texte | index | tableau de textes, selon le type */
     corrige(q, d) {
-      /* « simple » : on attend le résultat final, pas le calcul recopié. Ne dit pas si c'est juste */
+      /* « simple » : on attend le résultat final, pas le calcul recopié. Ne dit pas si c'est juste */
       if (q.simple && typeof d === 'string') { const r = base(q, d); return r.statut !== 'illisible' && !estSimple(q, d) ? { statut: 'simplifie', message: 'Écris le résultat final, sans calcul à terminer. Ça ne compte pas comme une erreur.' } : r; }
       return base(q, d);
     }
@@ -632,7 +636,9 @@ Coffre.gadgets = {
           const va = ev => { const b = svg.getBoundingClientRect(); const u = (ev.clientX - b.left) / b.width, v = (ev.clientY - b.top) / b.height; h.place(Math.min(x1, Math.max(x0, x0 + u * (x1 - x0))), Math.min(y1, Math.max(y0, y1 - v * (y1 - y0)))); };
           g.addEventListener('pointerdown', ev => { ev.preventDefault(); g.setPointerCapture(ev.pointerId); g.classList.add('prise'); g.focus({ preventScroll: true }); });
           g.addEventListener('pointermove', ev => { if (g.hasPointerCapture(ev.pointerId)) va(ev); });
-          g.addEventListener('pointerup', () => { g.classList.remove('prise'); if (p.surLache) p.surLache(h.x, h.y); });
+          const lache = () => { if (!g.classList.contains('prise')) return; g.classList.remove('prise'); if (p.surLache) p.surLache(h.x, h.y); }; g.addEventListener('pointerup', lache); g.addEventListener('pointercancel', lache);
+          /* Safari : sans ça, le doigt fait défiler la page au lieu de tirer le point */
+          g.addEventListener('touchstart', ev => ev.preventDefault(), { passive: false });
           const pas = p.pas || px / 2;
           g.addEventListener('keydown', ev => { const d = { ArrowLeft: [-pas, 0], ArrowRight: [pas, 0], ArrowUp: [0, pas], ArrowDown: [0, -pas] }[ev.key]; if (d) { ev.preventDefault(); h.place(h.x + d[0], h.y + d[1]); if (p.surLache) p.surLache(h.x, h.y); } });
         }
@@ -706,7 +712,7 @@ Coffre.videos = {
 
 ;
 /* src/core/40-motscles.js */
-/* Mots clés soulignés dans les cours. Par leçon : une liste par étape, puis celle de la page « à retenir ».
+/* Mots clés soulignés dans les cours. Par leçon : une liste par étape, puis celle de la page « à retenir ».
    Chaque mot est souligné une fois, à sa première apparition, hors formules. outils/motscles.js vérifie qu'ils existent tous. */
 (() => {
   const M = Coffre.motsCles = {
@@ -750,7 +756,7 @@ Coffre.videos = {
 /* Zones de réponse : chaque type rend { lire(), remplir(solution), bloque(res), focus() } */
 (() => {
   const { el, rendu } = Coffre;
-  const champ = (p, cl, nom) => { const i = document.createElement('input'); i.type = 'text'; i.className = cl; i.autocomplete = 'off'; i.autocapitalize = 'off'; i.spellcheck = false; i.setAttribute('aria-label', nom || 'Ta réponse'); p.appendChild(i); return i; };
+  const champ = (p, cl, nom) => { const i = document.createElement('input'); i.type = 'text'; i.className = cl; i.autocomplete = 'off'; i.autocapitalize = 'off'; i.spellcheck = false; i.setAttribute('autocorrect', 'off'); i.setAttribute('aria-label', nom || 'Ta réponse'); p.appendChild(i); return i; };
   const texte = v => typeof v === 'number' ? String(v).replace('.', ',') : String(v);
   const marque = (i, ok) => i.classList.add(ok ? 'ok' : 'ko');
   Coffre.saisie = (zone, q) => {
@@ -790,6 +796,7 @@ Coffre.videos = {
           if (dep) { const cible = lignes.findIndex(z => { const b = z.getBoundingClientRect(); return e.clientY >= b.top - 5 && e.clientY <= b.bottom + 5; }); if (cible >= 0) echange(k, cible); choisir(null); }
           else if (choisi === null) choisir(k); else { echange(choisi, k); choisir(null); }
         });
+        c.addEventListener('pointercancel', () => { c.style.transform = ''; c.classList.remove('vole'); dep = false; });
         c.addEventListener('keydown', e => { if (bloquee) return; const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); echange(k, k + d); lignes[k + d] && lignes[k + d].focus(); } });
       });
       dessine(); el('p.aide', zone, 'Fais glisser une carte sur une autre pour les échanger, ou clique sur les deux.');
@@ -802,7 +809,7 @@ Coffre.videos = {
     const T0 = [['x²', '^2'], ['xⁿ', '^'], ['√', 'sqrt('], ['a/b', '/'], ['e', 'e'], ['ln', 'ln('], ['π', 'pi'], ['∞', 'inf'], ['( )', '(']];
     T0.forEach(([n, s]) => { const b = el('button.touche', outils, n); b.tabIndex = -1; b.addEventListener('click', () => { const a = i.selectionStart, z = i.selectionEnd; i.setRangeText(s, a, z, 'end'); i.focus(); vois(); }); });
     const lu = el('p.lecture', zone, '&nbsp;'); lu.setAttribute('aria-live', 'polite');
-    const vois = () => { if (!i.value.trim()) { lu.innerHTML = '&nbsp;'; return; } try { let s = i.value; if (q.constantePres) s = s.replace(/\+\s*(C|K|cste?|c|k|constante)\s*$/, ''); rendu(lu, 'Je lis : $' + Coffre.verif.latex(Coffre.verif.analyse(s, v)) + '$'); } catch (e) { lu.textContent = 'Continue à écrire…'; } };
+    const vois = () => { if (!i.value.trim()) { lu.innerHTML = '&nbsp;'; return; } try { let s = i.value; if (q.constantePres) s = Coffre.verif.sansCste(s); rendu(lu, 'Je lis : $' + Coffre.verif.latex(Coffre.verif.analyse(s, v)) + '$'); } catch (e) { lu.textContent = 'Continue à écrire…'; } };
     i.addEventListener('input', vois);
     return { lire: () => i.value.trim() || null, remplir: () => { i.value = texte(q.reponse); vois(); }, focus: () => i.focus({ preventScroll: true }), bloque: r => { i.disabled = true; marque(i, r.statut !== 'faux'); outils.remove(); } };
   };
@@ -868,7 +875,7 @@ Coffre.videos = {
       E = N; sauve(); return true;
     } catch (e) { return false; }
   };
-  J.remiseAZero = () => { E = neuf(); sauve(); J.accueil(); };
+  J.remiseAZero = () => { E = Object.assign(neuf(), { son: E.son }); sauve(); J.accueil(); };
   /* Butin : diamants, gadgets, tenues. inv : { passe, double, coeur } */
   J.butin = n => { E.d = Math.max(0, E.d + Math.round(n || 0)); sauve(); return E.d; };
   J.achete = (sorte, id, prix) => { if (E.d < prix || (sorte === 'tenue' && E.tenues.includes(id))) return false; E.d -= prix; if (sorte === 'tenue') { E.tenues.push(id); E.tenue = id; } else E.inv[id] = (E.inv[id] || 0) + 1; sauve(); return true; };
@@ -889,8 +896,8 @@ Coffre.videos = {
     const t = trouve(id), p = page('p-mini'), deja = E.m[id] || 0; ici = 'mini';
     const L = Coffre.mondes.flatMap(m => m.lecons.map(l => l.id));
     nettoie = Coffre.mini.lance(p, { cle: id, lecon: t ? t[1] : null, monde: t ? t[0] : null, ordre: L.indexOf(id), son, tenue: E.tenue, deja,
-      gagne: (etoiles, diamants) => { etoiles = Math.max(1, Math.min(3, Math.round(etoiles))); J.butin(deja ? (diamants || 0) / 3 : diamants); E.m[id] = Math.max(deja, etoiles); sauve(); },
-      quitter: () => J.carte(), suite: () => { if (!t || deja) return J.carte(); apresLecon(t[0], t[1]); } }) || null;
+      gagne: (etoiles, diamants) => { etoiles = Math.max(1, Math.min(3, Math.round(etoiles))); const avant = E.d; J.butin(deja ? (diamants || 0) / 3 : diamants); E.m[id] = Math.max(deja, etoiles); sauve(); return E.d - avant; },
+      /* Quitter après une première victoire ne fait pas perdre la scène de la clé */ quitter: () => t && !deja && E.m[id] && J.mondeFini(t[0]) ? apresLecon(t[0], t[1]) : J.carte(), suite: () => { if (!t || deja) return J.carte(); apresLecon(t[0], t[1]); } }) || null;
     J._auto = () => Coffre.mini.autoGagne();
   };
   const apresLecon = (m, l) => { if (J.mondeFini(m)) return m.id === 6 ? J.coffre() : J.cle(m); const n = m.lecons[m.lecons.indexOf(l) + 1]; if (n && !J.leconFinie(n.id)) J.lecon(n.id); else J.carte(); };
@@ -909,12 +916,12 @@ Coffre.videos = {
     const b = el('header.barre', p), r = el('button.lien', b, '← Plan'); r.addEventListener('click', () => { son('clic'); J.carte(); });
     const t = el('div.barre-t', b); el('span.barre-m', t, `Salle ${m.id} · ${m.titre}`); el('strong', t, l.titre);
     const g = el('div.jauge', b), i = el('i', g); i.style.width = Math.round(part * 100) + '%';
-    el('span.barre-p', b, `${E.pts} VP`);
+    el('span.barre-p', b, `${String(E.pts).replace(/\B(?=(\d{3})+$)/g, '\u202f')} VP`);
   };
   const video = (p, c) => { const v = Coffre.videos[c]; if (!v) return; const a = el('a.video', p); a.href = 'https://www.youtube.com/watch?v=' + v.id; a.target = '_blank'; a.rel = 'noopener'; el('span.video-k', a, '▶ Vidéo bonus'); el('span.video-t', a, v.titre); el('span.video-c', a, v.chaine + (v.chaine === '3Blue1Brown' ? ' · en anglais, sous-titres possibles' : '') + ' · internet nécessaire'); };
   const videos = (p, L) => { if (L && L.length) { const w = el('div.videos', p); L.forEach(c => video(w, c)); } };
 
-  /* Leçon : étapes à manipuler, puis « à retenir », puis questions */
+  /* Leçon : étapes à manipuler, puis « à retenir », puis questions */
   J.lecon = (id, forceEtape) => {
     const [m, l] = trouve(id), s = lec(id), N = l.etapes ? l.etapes.length : 0;
     if (forceEtape == null && l === m.lecons[0] && !E.vu['salle' + m.id] && Coffre.histoire && Coffre.histoire.existe('salle' + m.id)) return J.raconte('salle' + m.id, () => J.lecon(id));
@@ -990,7 +997,10 @@ Coffre.videos = {
         else if (moyen) file.splice(Math.min(2, file.length), 0, { i: x.i, essai: x.essai + 1 });
         else { E.serie = 0; ratees++; rates.push(q); ratesK.push([x.i, g]); majC(); file.splice(Math.min(2, file.length), 0, { i: x.i, essai: x.essai + 1 }); }
         const gemmes = rejoue ? 0 : (bon ? 3 + (E.serie >= 3 ? 2 : 0) : 0) * double; pris += gemmes;
-        const valeur = gain, dejaQ = gains[x.i] || 0, rec = (E.q[l.id] || [])[x.i] || 0; if (gain) { gains[x.i] = Math.max(gain, dejaQ); gain = Math.max(rec, gains[x.i]) - Math.max(rec, dejaQ); } garde(null); sauve(); son(bon ? 'juste' : moyen ? 'presque' : 'faux');
+        const valeur = gain, dejaQ = gains[x.i] || 0, rec = (E.q[l.id] || [])[x.i] || 0; if (gain) { gains[x.i] = Math.max(gain, dejaQ); gain = Math.max(rec, gains[x.i]) - Math.max(rec, dejaQ); } garde(null);
+        /* Dernière réponse juste : les VP sont versés tout de suite, même si on repart au plan sans passer par le bilan */
+        if (!file.length && ratees <= FAUTES && !s.libre) Object.keys(gains).forEach(i => { gagnes += gagneQ(m, l, +i, gains[i]); });
+        sauve(); son(bon ? 'juste' : moyen ? 'presque' : 'faux');
         if (scene) scene.reponse(r.statut, { serie: E.serie, critique: bon && E.serie >= 3, gemmes, restants: file.length });
         const k = el('div.corrige.' + r.statut, c); const t = el('div.verdict', k);
         el('strong', t, bon ? Coffre.hasard(g).choix(['Exact.', 'Bien joué.', 'Verrou débloqué.', 'Impeccable.']) : moyen ? 'Presque.' : r.passe ? 'Pas grave, regarde.' : 'Pas cette fois.');
@@ -1029,16 +1039,16 @@ Coffre.videos = {
       if (UI.cagnotte) UI.cagnotte(c, J);
       const bas = el('div.bas', c); if (vl < vm) { const r = el('button.btn.tertiaire', bas, 'Rejouer ce combat'); r.addEventListener('click', () => { son('clic'); J.lecon(l.id, (l.etapes || []).length + 1); }); }
       const b = el('button.btn', bas, 'Continuer');
-      b.addEventListener('click', () => { son('clic'); if (Coffre.mini && m.id !== 6 && !E.m[l.id]) return J.mini(l.id); if (rejoue) return J.carte(); apresLecon(m, l); }); b.focus({ preventScroll: true }); J._auto = () => { b.click(); return true; };
+      b.addEventListener('click', () => { son('clic'); if (Coffre.mini && m.id !== 6 && !E.m[l.id]) return J.mini(l.id); if (rejoue && !(m.id === 6 && !E.fin)) return J.carte(); apresLecon(m, l); }); b.focus({ preventScroll: true }); J._auto = () => { b.click(); return true; };
     };
     if (G && G.x) pose(Object.assign({}, G.x)); else suivante();
   };
   J.apresCle = m => { if (J.arcadeExiste(m.id) && !J.arcadeFinie(m.id)) J.arcade(m.id); else J.carte(); };
   J.arcade = id => {
-    const p = page('p-arcade'), m = Coffre.mondes.find(x => x.id === id), deja = J.arcadeFinie(id); ici = 'arcade';
+    /* Le Porte-bonheur n'est consommé qu'une fois le passage réussi */ const p = page('p-arcade'), m = Coffre.mondes.find(x => x.id === id), deja = J.arcadeFinie(id), aide = E.inv.coeur ? 1 : 0; ici = 'arcade';
     nettoie = Coffre.arcade.lance(p, { niveau: id, monde: m, son, points: E.pts,
-      quitter: () => J.carte(), refaire: () => J.arcade(id), tenue: E.tenue, coeurs: E.inv.coeur ? 1 : 0, depart: () => J.utilise('coeur'), prochainNom: null,
-      gagne: (pts, gemmes) => { J.butin(deja ? (gemmes || 0) / 3 : gemmes); pts = Math.max(0, Math.round(pts || 0)); E.a[id] = Math.max(E.a[id] || 0, Math.min(CG.PASSAGE, pts)); E.p[id] = 1; sauve(); },
+      quitter: () => J.carte(), refaire: () => J.arcade(id), tenue: E.tenue, coeurs: aide, deja, record: E.a[id] || 0,
+      gagne: (pts, gemmes) => { const avant = E.d; J.butin(deja ? (gemmes || 0) / 3 : gemmes); const verse = E.d - avant; if (E.inv.coeur && aide) J.utilise('coeur'); pts = Math.max(0, Math.round(pts || 0)); E.a[id] = Math.max(E.a[id] || 0, Math.min(CG.PASSAGE, pts)); E.p[id] = 1; sauve(); return verse; },
       suite: () => { const n = J.prochaine(); if (!deja && n) J.lecon(n[1].id); else J.carte(); } }) || null;
   };
   J.cle = m => { ici = null; UI.cle(page('p-cle'), J, m); };
@@ -1115,18 +1125,18 @@ Coffre.videos = {
   /* L'équipe autour du code, sur les écrans assez grands */
   UI.finale = (parent, J) => {
     if (!Coffre.persos) return; const V = acteur('vega', { tenue: J.etat().tenue, e: 'joie', p: 'leve' }), P = acteur('prof', { e: 'rire', p: 'coeur' }), T = acteur('turbo', { e: 'rire', p: 'leve', dir: -1 }), B = acteur('baron', { e: 'triste', p: 'priere', dir: -1 });
-    UI.toile(parent, 'u-finale', (c, w, h, t, dt) => { const s = Math.min(.72, h / 1060, w / 1900); [V, P, T, B].forEach(a => joue(a, dt)); const y = h + 95 * s; P.dessine(c, 120 * s, y, s, { sansOmbre: 1 }); V.dessine(c, 330 * s, y + 20 * s, s, { sansOmbre: 1 }); B.dessine(c, w - 170 * s, y + 30 * s, s, { sansOmbre: 1 }); T.dessine(c, w - 410 * s, y, s, { sansOmbre: 1 }); });
+    UI.toile(parent, 'u-finale', (c, w, h, t, dt) => { const s = Math.min(.72, h / 1060, w / 2300); [V, P, T, B].forEach(a => joue(a, dt)); const y = h + 95 * s; P.dessine(c, 120 * s, y, s, { sansOmbre: 1 }); V.dessine(c, 330 * s, y + 20 * s, s, { sansOmbre: 1 }); B.dessine(c, w - 170 * s, y + 30 * s, s, { sansOmbre: 1 }); T.dessine(c, w - 410 * s, y, s, { sansOmbre: 1 }); });
   };
 
   /* ---------- La planque ---------- */
   const MOTS = {
     entree: ['Bienvenue à la planque. Ça sent la vanille, c\'est normal.', 'Fais vite, le moteur ne s\'éteint plus.', 'Tu peux toucher à tout, sauf aux glaces. J\'ai compté.'],
     classique: 'Un classique. Ça n\'est jamais démodé, c\'est juste recherché.', detective: 'Avec ça, personne ne te remarquera. Sauf les gens qui ont des yeux.', peintre: 'Tu as l\'air de vendre des pommes peintes à dix mille euros.', chat: 'Miaou. Pardon, c\'est sorti tout seul.', motarde: 'ENFIN une tenue qui respecte la vitesse !', reine: 'Majesté, votre camionnette est avancée.',
-    passe: 'Il ouvre tout, sauf ma portière côté passager.', double: 'Un sac à double fond. Le deuxième fond, c\'est pour l\'essence.', coeur: 'Garanti efficace. Le Prof l\'a testé, il est encore là.',
+    passe: 'Tout y est écrit en tout petit. Même moi, j\'ai compris.', double: 'Un sac à double fond. Le deuxième fond, c\'est pour l\'essence.', coeur: 'Garanti efficace. Le Prof l\'a testé, il est encore là.',
     vendu: ['Vendu ! Ni repris, ni échangé, ni déclaré.', 'Excellent choix. Je dis ça à tout le monde.', 'Vendu ! Je te mets un cornet avec ?'], porte: ['Et voilà. Tourne un peu, pour voir.', 'La police cherche une cambrioleuse. Pas une cambrioleuse bien habillée.']
   };
   const ICONES = {
-    passe: '<path d="M14 34 34 14m-4 4 6 6m-12 0 5 5" stroke="#1E2A2A" stroke-width="9" stroke-linecap="round"/><path d="M14 34 34 14m-4 4 6 6m-12 0 5 5" stroke="#E0A526" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="35" r="8" fill="#E0A526" stroke="#1E2A2A" stroke-width="3"/><circle cx="13" cy="35" r="2.5" fill="#1E2A2A"/>',
+    passe: '<path d="M11 7h20l7 8v26H11Z" fill="#FFFBF1" stroke="#1E2A2A" stroke-width="3" stroke-linejoin="round"/><path d="M30 7v9h8" fill="#E0A526" stroke="#1E2A2A" stroke-width="3" stroke-linejoin="round"/><path d="M17 22h14M17 28h14M17 34h8" stroke="#1F6B58" stroke-width="3" stroke-linecap="round"/>',
     double: '<path d="M7 20q17-12 34 0l-3 22H10Z" fill="#E0A526" stroke="#1E2A2A" stroke-width="3" stroke-linejoin="round"/><path d="M16 17q8-15 16 0" fill="none" stroke="#1E2A2A" stroke-width="3.5"/><path d="M10 33h28" stroke="#1E2A2A" stroke-width="2.5" stroke-dasharray="4 3"/><text x="24" y="31" font-family="Bowlby One" font-size="12" text-anchor="middle" fill="#1E2A2A">x2</text>',
     coeur: '<path d="M24 24c-10-14-22 0-6 5-6 14 10 12 8-1 14 7 16-9 3-8 6-13-9-14-5 4Z" fill="#1F6B58" stroke="#1E2A2A" stroke-width="3" stroke-linejoin="round"/><path d="M25 28q1 9 8 15" fill="none" stroke="#1E2A2A" stroke-width="4" stroke-linecap="round"/>'
   };
@@ -1195,7 +1205,7 @@ Coffre.videos = {
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   /* Accès au coffre : aussi si la page a été fermée juste avant la scène finale */
   const coffrePret = J => { const m = Coffre.mondes.find(x => x.id === 6); return !!(J.etat().fin || (m && J.mondeOuvert(m) && J.mondeFini(m))); };
-  const stockage = () => { try { localStorage.setItem('le-coffre-essai', '1'); return localStorage.getItem('le-coffre-essai') === '1'; } catch (e) { return false; } };
+  const stockage = () => { try { /* Un essai de la taille d'une vraie partie : un stockage plein compte comme bloqué */ const t = '1'.repeat(8000); localStorage.setItem('le-coffre-essai', t); const ok = localStorage.getItem('le-coffre-essai') === t; localStorage.removeItem('le-coffre-essai'); return ok; } catch (e) { return false; } };
   const mini = id => (Coffre._mini && Coffre._mini.plan && Coffre._mini.plan[id] || {}).titre || 'Mini-jeu', miniDe = l => !!Coffre.mini && l.id !== '6.1' && l.id[0] !== '6';
   const etoiles = J => { const M = J.etat().m || {}; return Object.values(M).reduce((a, b) => a + (+b || 0), 0); };
   /* La salle porte son nom de lieu, le sujet passe en petit */
@@ -1243,7 +1253,7 @@ Coffre.videos = {
     </g>
   </svg>`;
 
-  const pret = J => coffrePret(J) ? 'Le grand coffre t\'attend.' : '';
+  const pret = J => coffrePret(J) ? (J.etat().bon ? 'Ton bon gagnant est dans le coffre.' : 'Le grand coffre t\'attend.') : '';
   UI.titre = (p, J) => {
     const deja = commence(J), suite = prochain(J);
     const af = dessin('div.u-affiche', p, affiche()); af.classList.add('vive'); if (UI.equipe) UI.equipe(af, J);
@@ -1279,7 +1289,7 @@ Coffre.videos = {
     if (deja) {
       const bz = bouton(plus, 'u-texte', 'Nouvelle partie', () => ouvre(bz, () => {
         const d = el('div.u-confirme', zone); d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Confirmation');
-        el('p', d, 'Repartir de zéro ? Tes VP, tes étoiles, tes clés et tes tenues seront perdus.');
+        el('p', d, 'Repartir de zéro ? Tes VP, tes étoiles, tes clés et tes tenues seront perdus.' + (J.etat().bon ? ' Ton bon gagnant disparaîtra aussi : fais d\'abord une capture d\'écran.' : ''));
         const r = el('div.u-ligne-code', d); bouton(r, 'btn.u-rouge', 'Oui, tout effacer', () => { J.remiseAZero(); if (J.nouvelle) J.nouvelle(); });
         const non = bouton(r, 'btn.second', 'Non, je garde', () => ferme(bz)); non.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' });
       }));
@@ -1386,7 +1396,7 @@ Coffre.videos = {
       el('p.u-quoi', tk, suite.quoi); el('h2', tk, suite.titre); if (UI.acteur) tk.classList.add('vive');
       const r = el('div.u-rang', tk); bouton(r, 'btn.u-clair', reprise ? 'Reprendre le coup' : suite.passage != null ? 'Filer' : 'Y aller', () => suite.lecon ? J.lecon(suite.lecon.id) : J.arcade(suite.passage));
       if (pret) bouton(r, 'u-texte.u-blanc', 'Revoir le coffre', J.coffre);
-    } else if (pret) { el('p.u-quoi', tk, 'Toutes les serrures ont cédé'); el('h2', tk, 'La porte du coffre t\'attend'); bouton(tk, 'btn.u-clair', 'Aller au coffre', J.coffre); }
+    } else if (pret) { el('p.u-quoi', tk, 'Toutes les serrures ont cédé'); el('h2', tk, E.bon ? 'Ton bon est encaissé' : 'La porte du coffre t\'attend'); bouton(tk, 'btn.u-clair', E.bon ? 'Voir mon bon' : 'Aller au coffre', J.coffre); }
     else { el('p.u-quoi', tk, 'Plan terminé'); el('h2', tk, 'Aucune serrure en attente'); }
 
     const f = el('section.u-fiche', droite);
@@ -1394,13 +1404,13 @@ Coffre.videos = {
       const m = mondes[i]; if (fond.firstChild) fond.classList.add('fixe'); fond.innerHTML = planSvg(etats, passages, ici, i);
       bts.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); f.innerHTML = '';
       if (!m) { el('h2', f, `Salle ${i}`); el('p', f, 'Cette salle n\'existe pas dans cette version du jeu.'); return; }
-el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand coffre' : lieu(m)); el('p.u-acc', f, AMBIANCE[i] || m.accroche || '');
+el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand coffre' : lieu(m)); el('p.u-acc', f, i === 6 && J.combatFini('6.1') ? 'Le Baron a filé en boudant. La porte est à toi.' : AMBIANCE[i] || m.accroche || '');
       if (etats[i] === 'verrou') el('p.u-info', f, passages[i - 1] === 'ouvert' ? `Franchis le passage de la salle ${i - 1} pour entrer ici.` : 'Vide d\'abord les salles précédentes.');
       const ol = el('ol.u-lecons', f);
       const ligne = (cl, ic, titre, etat, f) => { const b = el('button.u-lecon' + cl, el('li', ol)); b.disabled = !cl; const s = el('span.u-lic', b); s.innerHTML = ic; s.setAttribute('aria-hidden', 'true'); el('span.u-lt', b, titre); el('span.u-ls', b, etat); clic(b, f); return b; };
       m.lecons.forEach(l => {
         const fini = J.leconFinie(l.id), ouv = J.leconOuverte(m, l), s = E.l[l.id], ec = !fini && ouv && s && (s.e || s.q.length);
-        const b = ligne(fini ? '.finie' : ouv ? '.ouverte' : '', fini ? coche : ouv ? fleche : cadenas, l.titre, fini ? 'Rejouer' : ec ? 'En cours' : ouv ? 'À forcer' : 'Verrouillée', () => J.lecon(l.id));
+        const b = ligne(fini ? '.finie' : ouv ? '.ouverte' : '', fini ? coche : ouv ? fleche : cadenas, l.titre, fini ? E.c && E.c[l.id] ? 'En cours' : 'Rejouer' : ec ? 'En cours' : ouv ? 'À forcer' : 'Verrouillée', () => J.lecon(l.id));
         if (fini && miniDe(l)) { const n = (E.m || {})[l.id] || 0, li = b.parentNode, bm = bouton(li, 'u-mini', undefined, () => J.mini(l.id)); li.classList.add('avec'); bm.innerHTML = `<span>${mini(l.id)}</span>` + UI.etoiles(n); bm.setAttribute('aria-label', `Mini-jeu ${mini(l.id)}, ${n} étoile${n > 1 ? 's' : ''} sur 3, jouer`); }
       });
       if (passages[i]) ligne({ ferme: '', ouvert: '.ouverte', franchi: '.finie' }[passages[i]], ICP[passages[i]], `Passage vers ${versOu(i)}`, { ferme: 'Fermé', ouvert: 'Ouvert', franchi: 'Rejouer' }[passages[i]], () => J.arcade(i)).classList.add('passage');
@@ -1419,7 +1429,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const z = el('textarea.u-code-champ', d); z.readOnly = true; z.rows = 4; z.value = c; z.setSelectionRange(0, 0); z.spellcheck = false; z.setAttribute('aria-label', 'Code de reprise'); z.addEventListener('focus', () => z.select());
     const m = el('p.u-msg', d); m.setAttribute('aria-live', 'polite');
     const r = el('div.u-ligne-code', d), b = el('button.btn', r, 'Copier le code');
-    b.addEventListener('click', async () => { const ok = await copie(c, z); if (ok) son('juste'); else { z.focus(); z.select(); } m.textContent = ok ? 'Code copié.' : 'La copie est bloquée ici. Le code est sélectionné : appuie sur Cmd + C.'; });
+    b.addEventListener('click', async () => { const ok = await copie(c, z); if (ok) son('juste'); else { z.focus(); z.select(); } m.textContent = ok ? 'Code copié.' : 'La copie est bloquée ici. Le code est sélectionné : ' + (Coffre.tactile ? 'reste appuyé dessus, puis « Copier ».' : 'appuie sur Cmd + C.'); });
     bouton(r, 'btn.second', 'Fermer', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     d.addEventListener('close', () => { d.remove(); retour.focus(); });
@@ -1535,11 +1545,12 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
         const [vS, eS] = C.PALIERS[k + 1] || [], faut = []; if (vS && vp < vS) faut.push(`${nb(vS - vp)} VP`); if (eS && et < eS) faut.push(pluriel(eS - et, 'étoile'));
         el('p.u-envoie', r, vS ? `Tu as ${nb(vp)} VP et ${pluriel(et, 'étoile')}. Il te manque ${faut.join(' et ')} pour décrocher ${nb(vS)}\u00a0VP.` : 'C\'est le plus gros lot. Le Baron pleure dans sa cape.');
         UI.cagnotte(r, J);
-        const l = act(), non = el('div.u-confirme', r); non.hidden = true;
-        bouton(l, 'btn', 'Encaisser', () => { l.hidden = true; non.hidden = false; non.querySelector('button').focus({ preventScroll: true }); non.scrollIntoView({ block: 'nearest' }); });
+        const l = act(), non = el('div.u-confirme', r); non.hidden = true; let ouvertA = 0;
+        bouton(l, 'btn', 'Encaisser', () => { l.hidden = true; non.hidden = false; ouvertA = performance.now(); non.querySelector('button').focus({ preventScroll: true }); non.scrollIntoView({ block: 'nearest' }); });
         if (vS) bouton(l, 'btn.second', 'Retourner améliorer', J.carte);
         el('p', non, `Encaisser ${texte} ? C'est définitif : tu ne pourras plus changer de palier.`); const l2 = el('div.u-ligne-code', non);
-        bouton(l2, 'btn', 'Oui, j\'encaisse', () => { J.encaisse(); son('coffre'); J.coffre(); }); bouton(l2, 'btn.second', 'Attends', () => { non.hidden = true; l.hidden = false; });
+        /* Un double clic sur « Encaisser » ne doit jamais valider : « Attends » vient en premier, « Oui » reste sourd un instant */
+        bouton(l2, 'btn.second', 'Attends', () => { if (performance.now() - ouvertA < 700) return; non.hidden = true; l.hidden = false; l.querySelector('button').focus({ preventScroll: true }); }); bouton(l2, 'btn', 'Oui, j\'encaisse', () => { if (performance.now() - ouvertA < 1000) return; J.encaisse(); son('coffre'); J.coffre(); });
       }
       if (UI.finale) UI.finale(r, J);
       /* La plus grande tuile qui tient sur une ligne */
@@ -1549,7 +1560,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       if (direct) return fin();
       r.style.setProperty('--r', b.width * .385 + 'px'); r.getBoundingClientRect(); requestAnimationFrame(() => r.classList.add('plein')); setTimeout(() => r.isConnected && fin(), 1050);
     };
-    tourne(0); if (deja) { ouvert = true; revele(true); }
+    tourne(0); if (deja) { ouvert = true; revele(true); } else vo.focus({ preventScroll: true });
   };
 
   /* ---------- Sons ---------- */
@@ -1834,15 +1845,15 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
   const { F, M } = Coffre, t = String.raw, A = Coffre._arc = Coffre._arc || {};
   const d = v => '$' + F.n(v) + '$';
   /* Bonne valeur, puis erreurs classiques, puis voisins si besoin : toujours 3 valeurs distinctes */
-  /* La bonne valeur est aussi souvent la plus petite, celle du milieu ou la plus grande : viser « au milieu » ne rapporte rien.
+  /* La bonne valeur est aussi souvent la plus petite, celle du milieu ou la plus grande : viser « au milieu » ne rapporte rien.
      On tire son rang, puis on prend les pièges de chaque côté, complétés par leur reflet ou par des voisins */
   const range = (r, bon, pieges, plus, permis) => {
     const bas = [], haut = [], aj = v => { v = v === 0 ? 0 : v; if (Number.isFinite(v) && Math.abs(v - bon) > 1e-9 && permis(v)) { const L = v < bon ? bas : haut; if (!L.some(w => Math.abs(w - v) < 1e-9)) L.push(v); } };
     r.melange(pieges).forEach(aj); plus.forEach(aj); const k = Math.min(Math.max(r.ent(0, 2), 2 - haut.length), bas.length); return [bon, ...bas.slice(0, k), ...haut.slice(0, 2 - k)];
   };
-  const trio = (r, bon, pieges) => {
+  const trio = (r, bon, pieges, min = -Infinity, max = Infinity) => {
     const pos = bon >= 0 && pieges.every(v => !(v < 0)), g = Math.abs(bon), pas = g < 12 ? [1, 2, 3] : g < 60 ? [1, 2, 4, 10] : [2, 10, 20];
-    return range(r, bon, pieges, [...r.melange([...pieges.map(v => 2 * bon - v).filter(v => Math.abs(v - bon) <= Math.max(6, g)), ...pas.flatMap(k => [bon + k, bon - k])]), ...[1, 2, 3].flatMap(k => [bon + k, bon - k])], v => !pos || v >= 0);
+    return range(r, bon, pieges, [...r.melange([...pieges.map(v => 2 * bon - v).filter(v => Math.abs(v - bon) <= Math.max(6, g)), ...pas.flatMap(k => [bon + k, bon - k])]), ...[1, 2, 3].flatMap(k => [bon + k, bon - k])], v => v >= min && v <= max && (!pos || v >= 0));
   };
   const pose = (r, type, p, enonce, valeurs, corrige, plus) => {
     const o = r.melange([0, 1, 2]), f = (plus && plus.fmt) || d;
@@ -1861,7 +1872,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
   const net = c => { const i = c.findIndex(x => x); return i < 0 ? [0] : c.slice(i); };
   const poly = c => '$' + F.poly(c) + '$', col = v => F.mat(v.map(x => [x])), vec = v => '$' + col(v) + '$';
   const par = x => F.p(x);
-  A.outils = { trio, trioL, pose, d, poly, col, vec, par };   // sert aussi aux mini-jeux
+  A.outils = { trio, range, trioL, pose, d, poly, col, vec, par };   // sert aussi aux mini-jeux
 
   const T = A.types = {
     /* ---------- 0 : calcul, images, pentes ---------- */
@@ -1914,7 +1925,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     },
     raisonG: r => {
       const u = r.ent(2, 6), q = r.choix([2, 3, 4, 5, 10]);
-      return pose(r, 'raisonG', { u, v: u * q }, t`Suite géométrique : $u_3 = ${u}$ et $u_4 = ${u * q}$. Quelle est sa raison ?`, trio(r, q, [u * q - u, q + 1, q - 1]), t`On divise un terme par le précédent : $q = \dfrac{${u * q}}{${u}} = ${q}$.`);
+      return pose(r, 'raisonG', { u, v: u * q }, t`Suite géométrique : $u_3 = ${u}$ et $u_4 = ${u * q}$. Quelle est sa raison ?`, trio(r, q, [u * q - u, q + 1, q - 1], 1), t`On divise un terme par le précédent : $q = \dfrac{${u * q}}{${u}} = ${q}$.`);
     },
     recurrence: r => {
       const a = r.ent(2, 3), b = r.entNZ(-4, 5), u = r.ent(2, 4), u1 = a * u + b, u2 = a * u1 + b;
@@ -2044,7 +2055,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     },
     moyBin: r => {
       const n = r.ent(2, 10) * 10, p = r.choix([.1, .2, .3, .4, .6, .7, .8, .9]), v = rd(n * p);
-      return pose(r, 'moyBin', { n, p }, t`$${n}$ pièges indépendants marchent chacun avec une probabilité de $${F.n(p)}$. Combien marchent en moyenne ?`, trio(r, v, [rd(n - v), rd(n / 2), rd(v / 10), rd(v + 10)]), t`$n \times p = ${n} \times ${F.n(p)} = ${F.n(v)}$.`);
+      return pose(r, 'moyBin', { n, p }, t`$${n}$ pièges indépendants marchent chacun avec une probabilité de $${F.n(p)}$. Combien marchent en moyenne ?`, trio(r, v, [rd(n - v), rd(n / 2), rd(v / 10), rd(v + 10)], 1, n - 1), t`$n \times p = ${n} \times ${F.n(p)} = ${F.n(v)}$.`);
     },
     /* ---------- Machines : la réponse règle le décor (geo) ---------- */
     pistonsA: r => {
@@ -2089,12 +2100,12 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     },
     mur: r => {
       const k = r.ent(1, 8), b = r.melange([0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => i < k ? 1 : 0)), m = [0, 3, 6].map(i => b.slice(i, i + 3)), fmt = v => { for (let n = 1; n < 20; n++) if (Math.abs(v * n - Math.round(v * n)) < 1e-7) return '$' + F.frac(Math.round(v * n), n) + '$'; };
-      const s = [k / 9]; for (const v of r.melange([(9 - k) / 9, k / 10, 1 / k, (k + 1) / 9, Math.abs(k - 1) / 9])) if (s.length < 3 && !s.some(w => Math.abs(w - v) < 1e-6)) s.push(v);
+      const s = range(r, k / 9, [(9 - k) / 9, 1 / k], r.melange([1, -1, 2, -2, 3, -3]).map(i => (k + i) / 9), v => v > 1e-6 && v < 1 - 1e-6);
       return pose(r, 'mur', { k }, t`Le mur a neuf blocs, dont $${k}$ rouge${k > 1 ? 's' : ''}. Il cède si tu trouves la probabilité de frapper un rouge au hasard. Combien ?`, s, t`$${k}$ rouge${k > 1 ? 's' : ''} sur $9$ blocs : $\dfrac{${k}}{9}${k % 3 ? '' : ' = ' + F.frac(k, 9)}$.`, { fmt, geo: { m, nom: '' } });
     }
   };
 
-  /* Questions par niveau, de la plus douce à la plus corsée. « portes » : réponses courtes seulement */
+  /* Questions par niveau, de la plus douce à la plus corsée. « portes » : réponses courtes seulement */
   A.banque = [
     { facile: ['signes', 'priorite', 'image'], dur: ['carre', 'fraction', 'imageCarre', 'pente', 'image'], portes: ['image', 'signes', 'priorite', 'pente'] },
     { facile: ['suivant', 'arith', 'raisonG'], dur: ['geo', 'raisonA', 'recurrence', 'arith'], portes: ['suivant', 'raisonA', 'geo', 'arith'] },
@@ -2266,8 +2277,8 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
         W.etiq.push({ machine: d, x: x0 + 20, y: y - 250, cl: 'arc-et-nom' });
         if (kind === 'pistonsA' || kind === 'pistonsP') {
           const u = () => { const h = G().h; let s = 0; h.forEach((v, i) => { if (i) s = Math.max(s, Math.abs(v - h[i - 1])); }); return Math.min(32, 92 / s, 92 / h[0], 220 / Math.max(...h)); };
-          for (let i = 0; i < 6; i++) plat({ x: x0 + 34 + i * 110, y: y + 110, w: 84, h: 900, plein: 1, style: 'piston', amp: 400, idx: i, d, dep: t => [0, d.q ? -e(t, i) * (110 + G().h[i] * u()) : 0] });
-          saute(34, 92, 'pistons'); saute(26, 92, 'pistons'); b.x += 34 + 6 * 110; d.x1 = b.x;
+          for (let i = 0; i < 6; i++) plat({ x: x0 + 31 + i * 110, y: y + 110, w: 90, h: 900, plein: 1, style: 'piston', amp: 400, idx: i, d, dep: t => [0, d.q ? -e(t, i) * (110 + G().h[i] * u()) : 0] });
+          saute(31, 92, 'pistons'); saute(20, 92, 'pistons'); b.x += 34 + 6 * 110; d.x1 = b.x;
         } else if (kind === 'marchesA' || kind === 'marchesG') {
           const N = kind === 'marchesA' ? 6 : 5, H = kind === 'marchesA' ? 230 : 205, w = 104; b.sol(N * w + 50); d.x1 = b.x;
           const u = () => { const h = G().h, L = h.length; return kind === 'marchesA' ? H / h[L - 1] : 100 / (h[L - 1] - h[L - 2]); };
@@ -2438,17 +2449,17 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const perdu = () => { mode = 'perdu'; lache(); pan.hidden = true; son.musique(false); son.joue('chute'); menu('perdu', 'Attrapée !', f => { el('p', f, 'Tu n\'as plus de cœur. Le niveau recommence depuis le début, avec d\'autres questions.'); rates.slice(-3).forEach(q => { const d = el('details.rate', f); el('summary', d, 'Revoir le corrigé'); el('div', d, q.enonce); el('div', d, q.corrige); }); }, [['Recommencer le niveau', refais], ['Quitter vers le plan', () => { F.fin(); ctx.quitter && ctx.quitter(); }]]); };
 
     /* ---------- Menus ---------- */
-    const menu = (cl, titre, corps, boutons) => { const ne = performance.now(); voile.hidden = false; voile.innerHTML = ''; const f = el('section.arc-carte.' + cl, voile); el('h2', f, titre); corps && corps(f); const B = el('div.arc-boutons', f); boutons.forEach(([s, g], i) => { const b = el(i ? 'button.btn.second' : 'button.btn', B, s); b.addEventListener('click', e => { /* pas de défaite sautée en martelant une touche */ if (e.isTrusted && /perdu/.test(cl) && performance.now() - ne < 900) return; if (ctx.son) ctx.son('clic'); g(b); }); if (!i) b.focus({ preventScroll: true }); }); return f; };
+    const menu = (cl, titre, corps, boutons) => { const ne = performance.now(); voile.hidden = false; voile.innerHTML = ''; const f = el('section.arc-carte.' + cl, voile); el('h2', f, titre); corps && corps(f); const B = el('div.arc-boutons', f); boutons.forEach(([s, g], i) => { const b = el(i ? 'button.btn.second' : 'button.btn', B, s); b.addEventListener('click', e => { /* pas de défaite sautée en martelant une touche */ if (e.isTrusted && /perdu|bilan/.test(cl) && performance.now() - ne < 900) return; if (ctx.son) ctx.son('clic'); g(b); }); if (!i) b.focus({ preventScroll: true }); }); return f; };
     const ferme = () => { voile.hidden = true; voile.innerHTML = ''; Z.focus && cv.focus && document.activeElement && document.activeElement.blur && document.activeElement.blur(); };
-    const commandes = f => { if (Coffre.tactile) { el('p.arc-note', f, 'Flèches à gauche pour bouger, « Sauter » et « Lancer » à droite.' + (innerHeight > innerWidth ? ' Tourne ton téléphone pour voir plus loin.' : '')); return; } const u = el('div.arc-touches', f); [['Bouger', '<kbd>←</kbd><kbd>→</kbd> ou <kbd>Q</kbd><kbd>D</kbd>'], ['Sauter', '<kbd>Espace</kbd> ou <kbd>↑</kbd> <kbd>Z</kbd> <kbd>W</kbd>'], ['Lancer', '<kbd>X</kbd> ou <kbd>E</kbd>'], ['Pause', '<kbd>Échap</kbd> ou <kbd>P</kbd>']].forEach(([a, b]) => { el('span', u, a); el('span', u).innerHTML = b; }); };
+    const commandes = f => { if (Coffre.tactile) { el('p.arc-note', f, 'Flèches à gauche pour bouger, « Sauter » et « Lancer » à droite.' + (innerHeight > innerWidth ? ' Tourne ton téléphone pour voir plus loin.' : '')); return; } const u = el('div.arc-touches', f); [['Bouger', '<kbd>←</kbd><kbd>→</kbd> ou <kbd>Q</kbd><kbd>D</kbd>'], ['Sauter', '<kbd>Espace</kbd> ou <kbd>↑</kbd> <kbd>Z</kbd> <kbd>W</kbd>'], ['Lancer', '<kbd>X</kbd> ou <kbd>E</kbd>'], ['Pause', '<kbd>Échap</kbd> ou <kbd>P</kbd>']].forEach(([a, b]) => { el('span', u, a); el('span', u).innerHTML = b; }); };
     const pause = () => { if (['pause', 'intro', 'bilan', 'perdu', 'victoire'].includes(mode)) return; retour = mode; mode = 'pause'; lache(); son.musique(false); const J = Coffre.jeu; menu('pause', 'Pause', commandes, [['Reprendre', reprendre], ['Recommencer le niveau', refais], ['Son : ' + (J.etat && J.etat().son ? 'activé' : 'coupé'), b => { if (J.basculeSon) b.textContent = 'Son : ' + (J.basculeSon() ? 'activé' : 'coupé'); }], ['Quitter vers le plan', () => { F.fin(); ctx.quitter && ctx.quitter(); }]]); };
     const reprendre = () => { if (mode !== 'pause') return; ferme(); mode = retour; son.musique(true); };
-    const debut = () => { if (ctx.depart) ctx.depart(); ferme(); mode = 'jeu'; son.musique(true); };
-    menu('intro', def.titre, f => { const s = f.querySelector('h2'); const p = el('p.arc-sur', null, `Entre deux salles, ${n + 1} sur 6`); f.insertBefore(p, s); el('p', f, def.but); if (!n) commandes(f); el('p.arc-note', f, 'Tu as 3 cœurs. Une valeur fausse, une chute ou un choc en coûte un. À zéro, tout le niveau recommence.'); }, [['C\'est parti', debut]]);
+    const debut = () => { ferme(); mode = 'jeu'; son.musique(true); };
+    menu('intro', def.titre, f => { const s = f.querySelector('h2'); const p = el('p.arc-sur', null, `Entre deux salles, ${n + 1} sur 6`); f.insertBefore(p, s); el('p', f, def.but); if (!n) commandes(f); el('p.arc-note', f, `Tu as ${vies} cœurs. ` + 'Une valeur fausse, une chute ou un choc en coûte un. À zéro, tout le niveau recommence.'); }, [['C\'est parti', debut]]);
 
-    const victoire = () => { if (fini) return; fini = true; S.temps = P.t; son.musique(false); son.joue('victoire'); mode = 'victoire'; tm = 0; pan.hidden = true; h.dir = 1; W.lampes.forEach(l => l.marque && l.marque.classList.add('fait')); const tot = W.gem.length; S.pts = Math.round(60 + 100 * Math.min(S.premiers, W.nbCalculs) / Math.max(1, W.nbCalculs) + 25 * (tot ? Math.min(1, S.gems / tot) : 1) + (S.chutes ? 0 : 15)); S.totalGem = tot; if (ctx.gagne) ctx.gagne(S.pts, S.gems); if (calme || P.presse) bilan(); };
+    const victoire = () => { if (fini) return; fini = true; S.temps = P.t; son.musique(false); son.joue('victoire'); mode = 'victoire'; tm = 0; pan.hidden = true; h.dir = 1; W.lampes.forEach(l => l.marque && l.marque.classList.add('fait')); const tot = W.gem.length; S.pts = Math.round(60 + 100 * Math.min(S.premiers, W.nbCalculs) / Math.max(1, W.nbCalculs) + 25 * (tot ? Math.min(1, S.gems / tot) : 1) + (S.chutes ? 0 : 15)); S.totalGem = tot; S.verse = ctx.gagne ? ctx.gagne(S.pts, S.gems) : null; if (calme || P.presse) bilan(); };
     const suite = () => { F.fin(); ctx.suite && ctx.suite(); };
-    const bilan = () => { if (mode === 'bilan') return; mode = 'bilan'; pan.hidden = true; const m = Math.floor(S.temps / 60), s = Math.floor(S.temps % 60); menu('bilan', def.titre, f => { f.insertBefore(el('p.arc-sur', null, 'Niveau franchi'), f.firstChild); el('p.arc-grand', f, `${S.pts} VP sur 200`); const u = el('dl', f); [['Calculs justes du premier coup', `${Math.min(S.premiers, W.nbCalculs)} sur ${W.nbCalculs}`], ['Diamants', `${S.gems} sur ${S.totalGem}`], ['Chutes', S.chutes ? String(S.chutes) : 'aucune'], ['Temps de course', `${m} min ${String(s).padStart(2, '0')} s`]].forEach(([a, b]) => { el('dt', u, a); el('dd', u, b); }); }, [[n < 5 ? 'Ouvrir la salle suivante' : 'Vers le grand coffre', suite]]); };
+    const bilan = () => { if (mode === 'bilan') return; mode = 'bilan'; pan.hidden = true; const m = Math.floor(S.temps / 60), s = Math.floor(S.temps % 60); menu('bilan', def.titre, f => { f.insertBefore(el('p.arc-sur', null, 'Niveau franchi'), f.firstChild); el('p.arc-grand', f, `${S.pts} VP sur 200`); if (ctx.deja) el('p', f, S.pts > ctx.record ? `Nouveau record ! L'ancien était de ${ctx.record} VP.` : `Ton record de ${ctx.record} VP est gardé.`); const u = el('dl', f); [['Calculs justes du premier coup', `${Math.min(S.premiers, W.nbCalculs)} sur ${W.nbCalculs}`], ['Diamants', `${S.gems} sur ${S.totalGem}` + (ctx.deja && S.verse != null ? `, ${S.verse} empoché${S.verse > 1 ? 's' : ''}` : '')], ['Chutes', S.chutes ? String(S.chutes) : 'aucune'], ['Temps de course', `${m} min ${String(s).padStart(2, '0')} s`]].forEach(([a, b]) => { el('dt', u, a); el('dd', u, b); }); }, [[ctx.deja ? 'Retour au plan' : n < 5 ? 'Ouvrir la salle suivante' : 'Vers le grand coffre', suite]]); };
 
     /* ---------- Un pas de monde ---------- */
     const pasJeu = () => {
@@ -2550,7 +2561,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const bas = e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return; const a = action(e); if (a == null) return; const cle = e.code || e.key;
       if (!voile.hidden) { if (a === 'p' && mode === 'pause' && !e.repeat) { e.preventDefault(); reprendre(); } if (a === 'b' || (a === 's' && e.key === 'ArrowUp')) { e.preventDefault(); const B = [...voile.querySelectorAll('button')], i = B.indexOf(document.activeElement); B[(i + (a === 'b' ? 1 : B.length - 1) + B.length) % B.length].focus(); } return; }
-      e.preventDefault(); if (e.repeat) return; if (a === 'p') return pause(); if (a === 'h') return;
+      e.preventDefault(); if (e.repeat) { /* flèche restée enfoncée pendant une pause ou une question : elle reprend */ if (mode === 'jeu' && (a === 'g' || a === 'd') && !(cle in tenues)) { tenues[cle] = a; maj(); } return; } if (a === 'p') return pause(); if (a === 'h') return;
       if (mode === 'duel') { if (a === 'g') { son.joue('jeton'); choisit(sel - 1); } if (a === 'd') { son.joue('jeton'); choisit(sel + 1); } if (a === 'x' || a === 'ok') envoie(sel); if (typeof a === 'number') envoie(a - 1); }
       if (mode === 'corrige' && (a === 's' || a === 'ok' || a === 'x')) { continuer(); return; }
       if (a === 'g' || a === 'd' || a === 's') { tenues[cle] = a; if (a === 's' && mode === 'jeu') k.sp = 1; maj(); } if (a === 'x' && mode === 'jeu') jette();
@@ -2558,7 +2569,9 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const haut = e => { const cle = e.code || e.key; if (cle in tenues) { delete tenues[cle]; maj(); } };
     const perdFocus = () => pause(), visible = () => { if (document.hidden) pause(); };
     let tactile = !!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches), zT = null;
-    const monteTactile = () => { if (zT) return; tactile = true; zT = el('div.arc-tactile', Z); [['g', '<svg viewBox="0 0 24 24"><path d="M16 3 6 12l10 9z"/></svg>', 'Aller à gauche'], ['d', '<svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z"/></svg>', 'Aller à droite'], ['x', 'Lancer', 'Lancer'], ['s', 'Sauter', 'Sauter']].forEach(([a, s, nom]) => { const b = el('button.arc-t-' + a, zT); b.innerHTML = s; b.setAttribute('aria-label', nom); b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } if (mode !== 'jeu') return; if (a === 'x') return jette(); tenues['t' + a] = a; if (a === 's') k.sp = 1; maj(); }); const f = () => { delete tenues['t' + a]; maj(); }; b.addEventListener('pointerup', f); b.addEventListener('pointercancel', f); b.addEventListener('lostpointercapture', f); }); };
+    const monteTactile = () => { if (zT) return; tactile = true; zT = el('div.arc-tactile', Z); [['g', '<svg viewBox="0 0 24 24"><path d="M16 3 6 12l10 9z"/></svg>', 'Aller à gauche'], ['d', '<svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z"/></svg>', 'Aller à droite'], ['x', 'Lancer', 'Lancer'], ['s', 'Sauter', 'Sauter']].forEach(([a, s, nom]) => { const b = el('button.arc-t-' + a, zT); b.innerHTML = s; b.setAttribute('aria-label', nom); b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } if (mode !== 'jeu') return; if (a === 'x') return jette(); tenues['t' + a] = a; if (a === 's') k.sp = 1; maj(); }); const f = () => { delete tenues['t' + a]; if (a === 'g' || a === 'd') { delete tenues.tg; delete tenues.td; } maj(); };
+      /* Le pouce passe d'une flèche à l'autre sans se lever */
+      if (a === 'g' || a === 'd') b.addEventListener('pointermove', e => { if (!('tg' in tenues || 'td' in tenues)) return; const G = zT.querySelector('.arc-t-g').getBoundingClientRect(), D = zT.querySelector('.arc-t-d').getBoundingClientRect(), v = e.clientX < (G.right + D.left) / 2 ? 'g' : 'd'; if ('t' + v in tenues) return; delete tenues.tg; delete tenues.td; tenues['t' + v] = v; maj(); }); b.addEventListener('pointerup', f); b.addEventListener('pointercancel', f); b.addEventListener('lostpointercapture', f); }); };
     if (tactile) monteTactile(); const doigt = e => { if (e.pointerType === 'touch') monteTactile(); };
     bPause.addEventListener('click', () => { bPause.blur(); pause(); });
     const ecoute = [[window, 'keydown', bas], [window, 'keyup', haut], [window, 'blur', perdFocus], [document, 'visibilitychange', visible], [window, 'resize', taille], [Z, 'pointerdown', doigt]]; ecoute.forEach(([o, e, f]) => o.addEventListener(e, f)); const fondAvant = document.body.style.overflow; document.body.style.overflow = 'hidden';
@@ -3298,7 +3311,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
    Une question a la même forme que dans l'arcade : { type, p, enonce, choix (3 textes), valeurs, bonne, corrige }.
    M.premiere[type] = la première leçon où la notion est enseignée : on n'interroge jamais sur la suite du jeu. */
 (() => {
-  const { F, M: Mat } = Coffre, A = Coffre._arc, { trio, pose, par } = A.outils, t = String.raw, M = Coffre._mini = { jeux: {} };
+  const { F, M: Mat } = Coffre, A = Coffre._arc, { trio, range, pose, par } = A.outils, t = String.raw, M = Coffre._mini = { jeux: {} };
   const N = x => F.n(x), mots = { fmt: v => ['Descend', 'Alterne', 'Monte'][v + 1] };
   const mat2 = (r, a, b) => r.matrice(2, a, b);
   const neuves = {
@@ -3323,18 +3336,18 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     tangentePoints: r => { const m = r.entNZ(-4, 5), x = r.ent(0, 3), dx = r.ent(2, 4), y = r.ent(1, 6); return pose(r, 'tangentePoints', { x, y, X: x + dx, Y: y + m * dx }, t`La tangente en $A(${x}\,;\,${y})$ passe par $B(${x + dx}\,;\,${N(y + m * dx)})$. Combien vaut $f'(${x})$ ?`, trio(r, m, [m * dx, -m, y]), t`C'est la pente de la tangente : $\dfrac{${N(m * dx)}}{${dx}} = ${N(m)}$.`); },
     primitiveVal: r => { const c = r.ent(1, 9), k = r.ent(2, 6); return pose(r, 'primitiveVal', { c, k }, t`$F'(x) = 2x$ et $F(0) = ${c}$. Combien vaut $F(${k})$ ?`, trio(r, k * k + c, [k * k, 2 * k + c, 2 * k]), t`$F(x) = x^2 + ${c}$, donc $F(${k}) = ${k * k} + ${c} = ${k * k + c}$.`); },
     /* 3 */
-    intTri: r => { const k = r.ent(1, 4), b = r.ent(1, 4) * (k % 2 ? 2 : 1) + (k % 2 ? 0 : 1), S = k * b * b / 2; return pose(r, 'intTri', { k, b }, t`Triangle : combien vaut $\displaystyle\int_0^{${b}} ${k === 1 ? '' : k}x\,dx$ ?`, trio(r, S, [2 * S, k * b, S + b]), t`Base $${b}$, hauteur $${k * b}$ : $\dfrac{${b} \times ${k * b}}{2} = ${S}$.`); },
-    intTrap: r => { const w = r.ent(2, 5), u = r.ent(1, 6), v = u + 2 * r.ent(1, 3), S = w * (u + v) / 2; return pose(r, 'intTrap', { w, u, v }, t`Trapèze : largeur $${w}$, côtés de hauteurs $${u}$ et $${v}$. Quelle est son aire ?`, trio(r, S, [w * (u + v), w * v, w * u]), t`Largeur fois moyenne des côtés : $${w} \times \dfrac{${u} + ${v}}{2} = ${w} \times ${(u + v) / 2} = ${S}$.`); },
+    intTri: r => { const k = r.ent(1, 4), b = r.ent(1, 4) * (k % 2 ? 2 : 1) + (k % 2 ? 0 : 1), S = k * b * b / 2; return pose(r, 'intTri', { k, b }, t`Triangle : combien vaut $\displaystyle\int_0^{${b}} ${k === 1 ? '' : k}x\,dx$ ?`, trio(r, S, [2 * S, k * b, S + b], .5), t`Base $${b}$, hauteur $${k * b}$ : $\dfrac{${b} \times ${k * b}}{2} = ${S}$.`); },
+    intTrap: r => { const w = r.ent(2, 5), u = r.ent(1, 6), v = u + 2 * r.ent(1, 3), S = w * (u + v) / 2; return pose(r, 'intTrap', { w, u, v }, t`Trapèze : largeur $${w}$, côtés de hauteurs $${u}$ et $${v}$. Quelle est son aire ?`, trio(r, S, [w * (u + v), w * v, w * u], 1), t`Largeur fois moyenne des côtés : $${w} \times \dfrac{${u} + ${v}}{2} = ${w} \times ${(u + v) / 2} = ${S}$.`); },
     signeAires: r => { const p = r.ent(2, 12), m = r.ent(2, 12); return pose(r, 'signeAires', { p, m }, t`Aire $${p}$ au-dessus de l'axe, aire $${m}$ en dessous. Combien vaut l'intégrale ?`, trio(r, p - m, [p + m, m - p, p - m + 1]), t`En dessous, on compte en négatif : $${p} - ${m} = ${N(p - m)}$.`); },
     impaire: r => { const a = r.ent(1, 5), k = r.ent(1, 6), c = r.ent(1, 6); return pose(r, 'impaire', { a, k, c }, t`Combien vaut $\displaystyle\int_{-${a}}^{${a}} (${k === 1 ? '' : k}x^3 + ${c})\,dx$ ?`, trio(r, 2 * a * c, [0, a * c, 2 * a * c + k]), t`$${k === 1 ? '' : k}x^3$ s'annule sur un intervalle symétrique. Il reste $${2 * a} \times ${c} = ${2 * a * c}$.`); },
-    entreCourbes: r => { const p = r.ent(1, 8), q = r.entNZ(-5, 6), b = r.ent(2, 5), h = Math.abs(p + q); if (p + q <= 0) return neuves.entreCourbes(r); return pose(r, 'entreCourbes', { p, q, b }, t`Aire entre $x^2 + ${p}$ et $x^2 ${F.s(-q)}$, de $x = 0$ à $x = ${b}$ ?`, trio(r, h * b, [h, Math.abs(p - q) * b, h * b + b]), t`L'écart est constant : $${p} ${F.s(q)} = ${h}$. Aire : $${h} \times ${b} = ${h * b}$.`); },
-    dessusDessous: r => { const f = r.ent(6, 15), g = r.entNZ(-6, 5); return pose(r, 'dessusDessous', { f, g }, t`$f$ est au-dessus de $g$, $\displaystyle\int_0^2 f = ${f}$ et $\displaystyle\int_0^2 g = ${N(g)}$. Quelle est l'aire entre les deux ?`, trio(r, f - g, [f + g, g - f, f]), t`Dessus moins dessous : $${f} - ${par(g)} = ${f - g}$.`); },
+    entreCourbes: r => { const p = r.ent(1, 8), q = r.entNZ(-5, 6), b = r.ent(2, 5), h = Math.abs(p + q); if (p + q <= 0) return neuves.entreCourbes(r); return pose(r, 'entreCourbes', { p, q, b }, t`Aire entre $x^2 + ${p}$ et $x^2 ${F.s(-q)}$, de $x = 0$ à $x = ${b}$ ?`, trio(r, h * b, [h, Math.abs(p - q) * b, h * b + b], 1), t`L'écart est constant : $${p} ${F.s(q)} = ${h}$. Aire : $${h} \times ${b} = ${h * b}$.`); },
+    dessusDessous: r => { const f = r.ent(6, 15), g = r.entNZ(-6, 5); return pose(r, 'dessusDessous', { f, g }, t`$f$ est au-dessus de $g$, $\displaystyle\int_0^2 f = ${f}$ et $\displaystyle\int_0^2 g = ${N(g)}$. Quelle est l'aire entre les deux ?`, trio(r, f - g, [f + g, g - f, f], 1), t`Dessus moins dessous : $${f} - ${par(g)} = ${f - g}$.`); },
     moyenne: r => { const m = r.entNZ(-4, 9), a = r.ent(0, 3), L = r.ent(2, 5); return pose(r, 'moyenne', { S: m * L, a, b: a + L }, t`$\displaystyle\int_{${a}}^{${a + L}} f = ${N(m * L)}$. Quelle est la valeur moyenne de $f$ sur $[${a}\,;\,${a + L}]$ ?`, trio(r, m, [m * L, m * L * L, m + 1, -m]), t`On divise par la largeur : $\dfrac{${N(m * L)}}{${L}} = ${N(m)}$.`); },
     moyenneInv: r => { const m = r.entNZ(-5, 9), a = r.ent(0, 3), L = r.ent(2, 6); return pose(r, 'moyenneInv', { m, a, b: a + L }, t`$f$ vaut en moyenne $${N(m)}$ sur $[${a}\,;\,${a + L}]$. Combien vaut $\displaystyle\int_{${a}}^{${a + L}} f$ ?`, trio(r, m * L, [m, m * (a + L), m + L]), t`Moyenne fois largeur : $${N(m)} \times ${L} = ${N(m * L)}$.`); },
     /* 4 */
-    case2: r => { const m = mat2(r, -5, 9), i = r.ent(0, 1), j = r.ent(0, 1); return pose(r, 'case2', { m, i, j }, t`$A = ${F.mat(m)}$. Combien vaut $a_{${i + 1}${j + 1}}$ ?`, trio(r, m[i][j], [m[j][i], m[1 - i][1 - j], m[1 - i][j], m[i][1 - j]]), t`Ligne ${i + 1}, colonne ${j + 1} : $${N(m[i][j])}$.`); },
+    case2: r => { /* les pièges sont toujours d'autres cases de la matrice */ let m; do m = mat2(r, -5, 9); while (new Set(m.flat()).size < 3); const i = r.ent(0, 1), j = r.ent(0, 1); return pose(r, 'case2', { m, i, j }, t`$A = ${F.mat(m)}$. Combien vaut $a_{${i + 1}${j + 1}}$ ?`, range(r, m[i][j], [m[j][i], m[1 - i][1 - j], m[1 - i][j], m[i][1 - j]], [], () => true), t`Ligne ${i + 1}, colonne ${j + 1} : $${N(m[i][j])}$.`); },
     carre2: r => { const a = r.ent(0, 4), b = r.ent(1, 4), c = r.ent(0, 3), k = r.ent(0, 4), v = a * a + b * c; return pose(r, 'carre2', { m: [[a, b], [c, k]] }, t`$A = ${F.mat([[a, b], [c, k]])}$. Quelle est la case en haut à gauche de $A^2$ ?`, trio(r, v, [a * a, a * a + b * b, 2 * a]), t`Ligne 1 fois colonne 1 : $${a} \times ${a} + ${b} \times ${c} = ${v}$.`); },
-    aire2: r => { let m, v; do { m = [[r.ent(1, 5), r.ent(-3, 3)], [r.ent(-2, 3), r.ent(1, 5)]]; v = Mat.det(m); } while (!v); return pose(r, 'aire2', { m }, t`Aire du parallélogramme construit sur les colonnes de $${F.mat(m)}$ ?`, trio(r, Math.abs(v), [m[0][0] * m[1][1] + Math.abs(m[0][1] * m[1][0]) + 1, -Math.abs(v), m[0][0] * m[1][1]]), t`Déterminant : $${m[0][0]} \times ${m[1][1]} - ${par(m[0][1])} \times ${par(m[1][0])} = ${N(v)}$. L'aire est $${Math.abs(v)}$.`); },
+    aire2: r => { let m, v; do { m = [[r.ent(1, 5), r.ent(-3, 3)], [r.ent(-2, 3), r.ent(1, 5)]]; v = Mat.det(m); } while (!v); return pose(r, 'aire2', { m }, t`Aire du parallélogramme construit sur les colonnes de $${F.mat(m)}$ ?`, trio(r, Math.abs(v), [m[0][0] * m[1][1] + Math.abs(m[0][1] * m[1][0]) + 1, -Math.abs(v), m[0][0] * m[1][1]], 1), t`Déterminant : $${m[0][0]} \times ${m[1][1]} - ${par(m[0][1])} \times ${par(m[1][0])} = ${N(v)}$. L'aire est $${Math.abs(v)}$.`); },
     detNul: r => { const a = r.ent(1, 4), k = r.ent(2, 4), c = r.entNZ(-3, 4); return pose(r, 'detNul', { a, b: a * k, c }, t`Pour quel $x$ la matrice $${F.mat([[a, a * k], [c, 'x']])}$ écrase-t-elle tout le plan ?`, trio(r, c * k, [-c * k, a * k, c + k]), t`Déterminant nul : $${a === 1 ? '' : a}x - ${a * k} \times ${par(c)} = 0$, donc $x = ${N(c * k)}$.`); },
     inverse2: r => { const a = r.ent(1, 4), b = r.ent(1, 3), c = r.ent(1, 3), m = [[1 + b * c, b], [c, 1]].map(l => l.slice()); if (a > 2) { m.reverse(); m.forEach(l => l.reverse()); } const i = r.ent(0, 1), j = r.ent(0, 1), inv = [[m[1][1], -m[0][1]], [-m[1][0], m[0][0]]]; return pose(r, 'inverse2', { m, i, j }, t`$A = ${F.mat(m)}$ a pour déterminant $1$. Quelle est la case ${[['en haut à gauche', 'en haut à droite'], ['en bas à gauche', 'en bas à droite']][i][j]} de $A^{-1}$ ?`, trio(r, inv[i][j], [m[i][j], -inv[i][j], m[1 - i][1 - j]]), t`On échange $a$ et $d$, on change le signe de $b$ et $c$ : $A^{-1} = ${F.mat(inv)}$.`); },
     sysInv: r => { const m = mat2(r, -2, 4), v = [r.ent(1, 5), r.entNZ(-3, 4)], i = r.ent(0, 1), w = m[i][0] * v[0] + m[i][1] * v[1]; return pose(r, 'sysInv', { m, v, i }, t`$AX = B$, avec $A^{-1} = ${F.mat(m)}$ et $B = ${F.mat(v.map(x => [x]))}$. Combien vaut $${'xy'[i]}$ ?`, trio(r, w, [m[1 - i][0] * v[0] + m[1 - i][1] * v[1], m[0][i] * v[0] + m[1][i] * v[1], v[i]]), t`$X = A^{-1}B$. Ligne ${i + 1} : $${N(m[i][0])} \times ${v[0]} + ${par(m[i][1])} \times ${par(v[1])} = ${N(w)}$.`); },
@@ -3439,31 +3452,32 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     G.oublie = () => { ban = null; pan.hidden = true; };
 
     /* ---------- Menus ---------- */
-    const menu = (cl, titre, corps, boutons) => { const ne = performance.now(); voile.hidden = false; voile.innerHTML = ''; const f = el('section.arc-carte.' + cl, voile); el('h2', f, titre); if (corps) corps(f); const B = el('div.arc-boutons', f); boutons.forEach(([s, g], i) => { const b = el(i ? 'button.btn.second' : 'button.btn', B, s); b.addEventListener('click', e => { /* pas de défaite sautée en martelant une touche */ if (e.isTrusted && /perdu/.test(cl) && performance.now() - ne < 900) return; if (ctx.son) ctx.son('clic'); g(b); }); if (!i) b.focus({ preventScroll: true }); }); return f; };
+    const menu = (cl, titre, corps, boutons) => { const ne = performance.now(); voile.hidden = false; voile.innerHTML = ''; const f = el('section.arc-carte.' + cl, voile); el('h2', f, titre); if (corps) corps(f); const B = el('div.arc-boutons', f); boutons.forEach(([s, g], i) => { const b = el(i ? 'button.btn.second' : 'button.btn', B, s); b.addEventListener('click', e => { /* pas de défaite sautée en martelant une touche */ if (e.isTrusted && /perdu|bilan/.test(cl) && performance.now() - ne < 900) return; if (ctx.son) ctx.son('clic'); g(b); }); if (!i) b.focus({ preventScroll: true }); }); return f; };
     const ferme = () => { Z.classList.remove('mini-pause'); voile.hidden = true; voile.innerHTML = ''; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); };
     const commandes = f => { const u = el('div.mini-com', f); (G.tactile ? def.commandes.doigt : def.commandes.clavier).forEach(([a, b]) => { const l = el('p', u); el('span', l).innerHTML = b.replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>'); el('b', l, a); }); };
     const criteres = (f, res) => { const u = el('ul.mini-crit', f); [{ texte: 'Va jusqu\'au bout', ok: () => true }, ...jeu.criteres].forEach((x, i) => { const ok = res && x.ok(), l = el('li' + (res ? ok ? '.oui' : '.non' : ''), u); el('span.mini-et1', l).innerHTML = etoileSvg; el('span', l, x.texte); }); };
     const nouvelle = () => { G.r = Coffre.hasard(ctx.graine || Math.floor(Math.random() * 2 ** 31) + 1); G.tire = M.tireur(M.plan[ctx.cle] ? ctx.cle : '0.1', G.r); Object.assign(G, { t: 0, coeursMax: 3, coeurs: 3, gems: 0, serie: 0, serieMax: 0, justes: 0, faux: 0, posees: 0, coups: 0 }); parts = []; textes = []; erreurs = []; ban = null; pan.hidden = true; hS.hidden = true; resultat = null; lent = flash = secousse = acc = 0; jeu = null; jeu = def.cree(G); G.coeurs = G.coeursMax; taille(); lache(); majHud(); };
     const debut = () => { ferme(); mode = 'jeu'; tm = 0; son.tempo(jeu.tempo || 1); son.musique(true); };
     const pause = () => { if (mode !== 'jeu' && mode !== 'fin') return; retour = mode; mode = 'pause'; Z.classList.add('mini-pause'); lache(); son.musique(false); const J = Coffre.jeu || {}; menu('pause', 'Pause', commandes, [['Reprendre', reprendre], ['Recommencer', () => { nouvelle(); debut(); }], ['Son : ' + (J.etat && J.etat().son ? 'activé' : 'coupé'), b => { if (J.basculeSon) b.textContent = 'Son : ' + (J.basculeSon() ? 'activé' : 'coupé'); }], ['Quitter vers le plan', () => { F.fin(); if (ctx.quitter) ctx.quitter(); }]]); };
-    const reprendre = () => { if (mode !== 'pause') return; ferme(); mode = retour; dernier = 0; son.musique(true); };
+    const reprendre = () => { if (mode !== 'pause') return; ferme(); mode = retour; dernier = 0; son.musique(retour === 'jeu'); };
     const intro = () => { mode = 'intro'; menu('intro.mini-intro', plan.titre, f => { el('p', f, jeu.but); commandes(f); criteres(f); el('p.arc-note', f, '3 cœurs. Un choc ou un calcul faux en coûte un.'); }, [['C\'est parti', debut]]); };
-    const recompense = (etoiles, diamants) => { if (ctx.gagne && (etoiles > donne || !donne)) { const plus = Math.max(0, diamants - (F.donnes || 0)); F.donnes = Math.max(diamants, F.donnes || 0); donne = Math.max(donne, etoiles); ctx.gagne(donne, plus); } else if (ctx.gagne && diamants > (F.donnes || 0)) { ctx.gagne(donne, diamants - F.donnes); F.donnes = diamants; } };
+    const recompense = (etoiles, diamants) => { let v = 0; const verse = (e, d) => { const x = ctx.gagne(e, d); v += x == null ? d : x; }; if (ctx.gagne && (etoiles > donne || !donne)) { const plus = Math.max(0, diamants - (F.donnes || 0)); F.donnes = Math.max(diamants, F.donnes || 0); donne = Math.max(donne, etoiles); verse(donne, plus); } else if (ctx.gagne && diamants > (F.donnes || 0)) { verse(donne, diamants - F.donnes); F.donnes = diamants; } return v; };
     const suite = () => { F.fin(); if (ctx.suite) ctx.suite(); };
     const perdu = () => {
       mode = 'perdu'; tm = 0; son.musique(false); son.joue('chute'); lache(); G.ralenti(.6);
     };
-    const menuPerdu = () => { mode = 'menuPerdu'; menu('pause.mini-perdu', jeu.rate || 'Attrapée !', f => { el('p', f, 'Trois erreurs, le Baron ricane. Il faut gagner cette mission pour continuer.'); corriges(f); }, [['Recommencer', () => { nouvelle(); debut(); }], ['Quitter vers le plan', () => { F.fin(); if (ctx.quitter) ctx.quitter(); }]]); };
+    const gagnee = () => !!(donne || ctx.deja);
+    const menuPerdu = () => { mode = 'menuPerdu'; menu('pause.mini-perdu', jeu.rate || 'Attrapée !', f => { el('p', f, 'Trois erreurs, le Baron ricane. ' + (gagnee() ? 'Mais ta victoire précédente reste acquise.' : 'Il faut gagner cette mission pour continuer.')); corriges(f); }, [['Recommencer', () => { nouvelle(); debut(); }], ...(gagnee() ? [['Continuer', suite]] : []), ['Quitter vers le plan', () => { F.fin(); if (ctx.quitter) ctx.quitter(); }]]); };
     const corriges = f => { if (!erreurs.length) return; const d = el('details.mini-cor', f); el('summary', d, erreurs.length > 1 ? `Revoir les ${erreurs.length} calculs ratés` : 'Revoir le calcul raté'); erreurs.slice(0, 6).forEach(q => { const u = el('div', d); el('p', u, q.enonce); el('p', u, q.corrige); }); };
     G.gagne = () => {
       if (mode !== 'jeu') return; mode = 'fin'; tm = 0; lache(); pan.hidden = true; ban = null; son.musique(false); son.joue('victoire');
-      const et = 1 + jeu.criteres.filter(x => x.ok()).length, part = borne(jeu.butin ? jeu.butin() : .5, 0, 1); resultat = { etoiles: et, diamants: Math.min(15, 2 + 3 * et + Math.round(4 * part)), part }; recompense(resultat.etoiles, resultat.diamants);
+      const et = 1 + jeu.criteres.filter(x => x.ok()).length, part = borne(jeu.butin ? jeu.butin() : .5, 0, 1); resultat = { etoiles: et, diamants: Math.min(15, 2 + 3 * et + Math.round(4 * part)), part }; resultat.verses = recompense(resultat.etoiles, resultat.diamants);
     };
     const bilan = () => {
       if (mode === 'bilan') return; mode = 'bilan'; tm = 0; const R = resultat;
       menu('bilan.mini-bilan', ['', 'Ouf, c\'est passé', 'Joli coup !', 'Du grand art !'][R.etoiles], f => {
         const s = el('div.mini-etoiles', null); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${R.etoiles} étoile${R.etoiles > 1 ? 's' : ''} sur 3`); s.innerHTML = [1, 2, 3].map(i => `<span class="${i <= R.etoiles ? 'on' : ''}" style="animation-delay:${.12 + i * .22}s">${etoileSvg}</span>`).join(''); f.insertBefore(s, f.firstChild);
-        el('p.arc-grand', f, `+${R.diamants} diamants`); criteres(f, 1); corriges(f);
+        el('p.arc-grand', f, R.verses ? `+${R.verses} diamant${R.verses > 1 ? 's' : ''}` : 'Diamants déjà empochés'); criteres(f, 1); corriges(f);
       }, R.etoiles < 3 ? [['Continuer', suite], ['Rejouer', () => { nouvelle(); debut(); }]] : [['Continuer', suite]]);
       if (!calme) [0, 1, 2].forEach(i => { if (i < R.etoiles) son.note([523, 659, 784][i], .3, { dans: .15 + i * .22, v: .14 }); });
     };
@@ -3484,7 +3498,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       const V = G.V, r = V.r * V.s, sx = secousse ? (Math.random() - .5) * secousse / V.s : 0, sy = secousse ? (Math.random() - .5) * secousse / V.s : 0; tour++; c.setTransform(r, 0, 0, r, 0, 0); c.globalAlpha = 1; c.save(); c.translate(sx, sy); jeu.dessine(c, V, mode, tm); c.restore();
       if (flash > 0) { c.globalAlpha = flash; c.fillStyle = flashC; c.fillRect(0, 0, V.w, V.h); c.globalAlpha = 1; } videEtq(); hBi.style.width = 100 * borne(jeu.avance ? jeu.avance() : 0, 0, 1) + '%';
     };
-    const boucle = ms => { raf = requestAnimationFrame(boucle); let dt = Math.min(.05, (ms - (dernier || ms)) / 1000); dernier = ms; for (const q of [1 / 60, 1 / 120]) if (Math.abs(dt - q) < .0022) dt = q; if (G.manuel) return; tick(dt); dessine(); };
+    const boucle = ms => { raf = requestAnimationFrame(boucle); let dt = Math.min(.05, (ms - (dernier || ms)) / 1000); dernier = ms; /* arrondi doux à 60 ou 120 Hz seulement : 100 et 144 Hz gardent leur vraie durée */ for (const q of [1 / 60, 1 / 120]) if (Math.abs(dt - q) < .0006) dt = q; if (G.manuel) return; tick(dt); dessine(); };
     G.tick = tick; G.dessine = dessine;
 
     /* ---------- Commandes ---------- */
@@ -3494,7 +3508,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const bas = e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return; const a = action(e); if (!a) return;
       if (!voile.hidden) { if (a === 'p' && mode === 'pause' && !e.repeat) { e.preventDefault(); reprendre(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const B = [...voile.querySelectorAll('button')], i = B.indexOf(document.activeElement); if (B.length) B[(i + (e.key === 'ArrowDown' ? 1 : B.length - 1) + B.length) % B.length].focus(); } return; }
-      e.preventDefault(); if (e.repeat) return; if (a === 'p') return pause(); if (mode !== 'jeu') return; tenues.set(e.code || e.key, a); maj(); if (jeu.commande) jeu.commande(a, 1);
+      e.preventDefault(); if (e.repeat) { /* flèche restée enfoncée pendant une pause : elle reprend */ const x = e.code || e.key; if (mode === 'jeu' && 'gdhb'.includes(a) && !tenues.has(x)) { tenues.set(x, a); maj(); } return; } if (a === 'p') return pause(); if (mode !== 'jeu') return; tenues.set(e.code || e.key, a); maj(); if (jeu.commande) jeu.commande(a, 1);
     };
     const haut = e => { const k = e.code || e.key; if (tenues.has(k)) { const a = tenues.get(k); tenues.delete(k); maj(); if (mode === 'jeu' && jeu.commande) jeu.commande(a, 0); } };
     const ou = e => { const b = Z.getBoundingClientRect(); return [(e.clientX - b.left) / G.V.s, (e.clientY - b.top) / G.V.s]; };
@@ -3720,6 +3734,8 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const et = () => borne(V.w / 900, .62, 1.1);
     const touche = (f, tx) => {
       const o = f.o, [x, y] = centre(f.i); f.choc = 1; G.secoue(3); G.son.joue('pietine');
+      /* Ami ou mauvaise valeur sortis pendant le vol de la tarte : on ne pouvait pas les voir */
+      if (o && !o.mort && o !== tx.o && (o.type === 'ami' || o.type === 'faux')) { G.eclats(x, y, 6, [K.papier], { v: 160 }); f.tache = { t: 0 }; return; }
       if (!o || o.mort || o.t < .06) { G.casse(); G.eclats(x, y, 6, [K.papier], { v: 160 }); f.tache = { t: 0 }; return; }
       o.mort = 1; o.tM = 0; G.eclats(x, y - u * 6, 16, [K.papier, K.papier, '#F6B9B0'], { v: 420, k: 'rond' });
       if (o.type === 'ami') { innocents++; G.dit(x, y - u * 52, 'Oh, pardon !', K.rouge, 24 * et()); G.blesse(); return; }
@@ -3728,7 +3744,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       if (o.type === 'bon') { bons++; G.dit(x, G.V.court ? y : y - u * 54, bons + ' sur 3', K.vert, 26 * et()); if (bons === 3) { G.repond(true); G.gemme(3); G.flash(K.papier, .2); etapeC = 'gagné'; tp = 0; F.forEach(g => { if (g.o && !g.o.mort) g.o.dur = g.o.t + .1; }); } }
       if (o.type === 'baron') { bB++; G.ralenti(.12, .3); G.dit(x, y - u * 56, ['Mon monocle !', 'Ma moustache !', 'Outrage !', 'Le Baron proteste !', 'Assez !'][(bB - 1) % 5], K.rouge, 25 * et()); if (bB >= 6) { tp = 99; G.flash(K.papier, .4); G.eclats(V.w / 2, V.h / 2, 60, [K.papier, K.rouge, K.laiton], { v: 800, m: 1.2 }); } }
     };
-    const jette = i => { if (cad > 0) return; cad = .13; lance = 1; const f = F[i], [x, y] = centre(i); dirV = x < V.w / 2 - 20 ? -1 : 1; tartes.push({ i, t: 0, x, y: y - u * 4, a: Math.random() * 3 }); G.son.joue('lance'); vise = i; };
+    const jette = i => { if (cad > 0) return; cad = .13; lance = 1; const f = F[i], [x, y] = centre(i); dirV = x < V.w / 2 - 20 ? -1 : 1; tartes.push({ i, o: f.o, t: 0, x, y: y - u * 4, a: Math.random() * 3 }); G.son.joue('lance'); vise = i; };
     const jeu = {
       but: ['Les gardes sortent des guichets : entarte-les avant qu\'ils ripostent. Et pas tes amis !', 'Plus de gardes, plus vite. Garde ta crème pour les coupables !', 'Les guichets débordent. Vise juste, vise vite !', 'Le Baron a invité tout le monde. Quel gâchis de crème !'][Math.min(3, v)],
       criteres: [{ texte: 'Aucune erreur de cible', ok: () => !G.faux && !innocents }, { texte: 'Une série de 15', ok: () => G.serieMax >= 15 }], rate: 'Trempée !', tempo: 1.1 + .15 * n, F, butin: () => total ? borne(prises / (total * .92), 0, 1) : 0, avance: () => (ph + Math.min(1, tp / (ordre[ph] && ordre[ph][1] || 11))) / ordre.length, etat: () => ({ ph, kind: kind(), tp, etapeC, bons, cad, tartes }),
@@ -3893,7 +3909,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       vent() { const c = r.ent(0, 1) ? 1 : -1; O.push({ k: 'vent', y, h: 420, c }); const x = -c * 120; for (let i = 0; i < 5; i++) gem(x, y + 30 + i * 80); O.push({ k: 'pics', y, h: 420, c }); px = x; y += 520; },
       glace() { gem(0, y); gem(-60, y + 60); gem(60, y + 60); gem(0, y + 120); y += 200; }
     };
-    const trappes = () => { const L = VF * (5.6 - .4 * n), t = { y: y + L, pose: y - 60, etat: 0 }; T.push(t); let Y = y + 130; for (let i = 0; i < 2; i++) { const c = r.ent(0, 1) ? 1 : -1; O.push({ k: 'saillie', y: Y + 40, c, w: 170, garde: 0 }); arcG(-c * 40, -c * 130, Y - 60, 150, 3); Y += 330; } for (let i = 0; i < 9; i++) gem(150 * sin(i * 1.05), Y + i * 58); y = t.y + VF * 1.5; px = 0; };
+    const trappes = () => { const L = VF * ((v >= 3 ? 6.4 : 5.6) - .4 * n), t = { y: y + L, pose: y - 60, etat: 0 }; T.push(t); let Y = y + 130; for (let i = 0; i < 2; i++) { const c = r.ent(0, 1) ? 1 : -1; O.push({ k: 'saillie', y: Y + 40, c, w: 170, garde: 0 }); arcG(-c * 40, -c * 130, Y - 60, 150, 3); Y += 330; } for (let i = 0; i < 9; i++) gem(150 * sin(i * 1.05), Y + i * 58); y = t.y + VF * 1.5; px = 0; };
     const listes = [['laser', 'saillie', 'planche', 'scie', 'laser', 'saillie'], ['laser', 'vent', 'scie', 'planche', 'saillie', 'laser'], ['scie', 'laser', 'saillie', 'scie', 'vent', 'planche'], ['laser', 'scie', 'vent', 'saillie', 'planche', 'scie']][Math.min(3, v)];
     let i0 = 0; for (let b = 0; b < 5; b++) { const H = y + VF * (b === 4 ? 5.5 : 7.4); while (y < H) { let m = listes[i0++ % listes.length]; if (m === dernier) m = r.choix(['laser', 'saillie', 'scie']); dernier = m; morceaux[m](); } if (b < 4) trappes(); }
     const fin = y + 260; O.sort((a, b) => a.y - b.y);
@@ -3986,7 +4002,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     dalles: { p: ['###############', '#..1...2...3#.#', '#...........#d#', '#..oo...oo..#.#', 'E......d....G.S', '#..oo...oo..#.#', '#...........#d#', '#.d...d...d.#.#', '###############'], l: [[6.5, 1, 6.5, 8, 2.8, .4, 0], [10.5, 1, 10.5, 8, 2.8, .4, .5]], g: [[1.9, 1.7, 2.6, 11.2, 2.6]] },
     champ: { p: ['###############', '#.d.#........##', '#...#..d..d..##', '#...#.........#', 'E.............S', '#...#.........#', '#...#..d..d..##', '#.d.#........##', '###############'], l: [[7, 1, 7, 4.5, 0, 1, 0, 1.6, 0], [10.6, 4.5, 10.6, 8, 0, 1, .5, -1.7, 0], [4.5, 2.9, 4.5, 6.1, 2.4, .45, 0]], g: [] },
     vault: { p: ['###############', '#.1.#.....#.d.#', '#...#..o..#...#', '#.....ooo.G...#', 'E.2...ooo.G.d.S', '#.....ooo.G...#', '#...#..o..#...#', '#.3.#..d..#.d.#', '###############'], l: [[4.5, 2.9, 4.5, 6.1, 2.6, .42, 0]], g: [[2, 5.6, 1.6, 9.4, 1.6, 9.4, 7.4, 5.6, 7.4, 5.6, 1.6]] },
-    ronde: { p: ['###############', '#.d....d....d.#', '#..ooo...ooo..#', '#.............#', 'E..o..ooo..o..S', '#.............#', '#..ooo...ooo..#', '#.d....d....d.#', '###############'], l: [[7.5, 1, 7.5, 4, 2.6, .42, 0], [7.5, 5, 7.5, 8, 2.6, .42, .5]], g: [[1.9, 1.6, 3.5, 13.4, 3.5], [1.9, 13.4, 5.5, 1.6, 5.5]] },
+    ronde: { p: ['###############', '#.d....d....d.#', '#..ooo...ooo..#', '#.............#', 'E..o..ooo..o..S', '#.............#', '#..ooo...ooo..#', '#.d....d....d.#', '###############'], l: [[7.5, 1, 7.5, 4, 2.6, .42, 0], [7.5, 5, 7.5, 8, 2.6, .42, .5]], g: [[1.9, 4.8, 3.5, 13.4, 3.5], [1.9, 13.4, 5.5, 4.8, 5.5]] },
     serre: { p: ['###############', '#1....#.....#.#', '#..o..#..d..#d#', '#.....#.....#.#', 'E.2.........G.S', '#.....#.....#.#', '#..o..#..d..#d#', '#3....#.....#.#', '###############'], l: [[6.5, 3.9, 6.5, 5.1, 2.2, .42, 0], [9, 1, 9, 5.2, 0, 1, 0, 2.1, 0]], g: [[1.8, 4.5, 1.6, 4.5, 7.4]] }
   };
   const MENUS = [['facile', 'code', 'dortoir', 'facile'], ['code', 'dortoir', 'galerie', 'zigzag', 'dalles'], ['galerie', 'zigzag', 'dalles', 'champ', 'vault'], ['dalles', 'ronde', 'vault', 'champ', 'serre'], ['vault', 'ronde', 'serre', 'champ', 'galerie']];
@@ -4066,7 +4082,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       c.restore();
       /* Passage d'une salle à l'autre : volet rond sur Véga */
       const u = phase === 'sort' ? doux((tp - .15) / .4) : phase === 'prise' ? doux((tp - .28) / .2) : tp < .4 && phase === 'jeu' ? 1 - doux(tp / .38) : 0; if (u > 0 && G.mode() === 'jeu') { c.fillStyle = K.encre; if (G.calme) { c.globalAlpha = u; c.fillRect(0, 0, V.w, V.h); c.globalAlpha = 1; } else { c.beginPath(); c.rect(0, 0, V.w, V.h); c.arc(px(h.x), py(h.y), (1 - u) * Math.hypot(V.w, V.h), 0, 2 * Math.PI, true); c.fill(); } }
-      G.effets(c); if (G.mode() === 'jeu' && ((k === 0 && G.t < 4) || (k === 1 && tp < 3.5 && !v))) { const dit = k ? 'Marche sur la dalle qui porte la bonne valeur' : G.tactile ? 'Glisse le doigt pour marcher' : 'Flèches pour marcher, Espace : roulade', W = z => Math.min(z, 24); D.txt(c, dit, V.z.x + V.z.w / 2, oy + (port ? 11.9 : 7.7) * T, W(V.z.w / (dit.length * .72)), K.papier, { titre: 1, bord: K.encre, lb: 7 }); } G.dessineManette(c);
+      G.effets(c); if (G.mode() === 'jeu' && !v && ((k === 0 && G.t < 4) || (k === 1 && tp < 3.5))) { const dit = k ? 'Marche sur la dalle qui porte la bonne valeur' : G.tactile ? 'Glisse le doigt pour marcher' : 'Flèches pour marcher, Espace : roulade', W = z => Math.min(z, 24); D.txt(c, dit, V.z.x + V.z.w / 2, oy + (port ? 11.9 : 7.7) * T, W(V.z.w / (dit.length * .72)), K.papier, { titre: 1, bord: K.encre, lb: 7 }); } G.dessineManette(c);
     };
     menu.forEach(m => { total += SALLES[m].p.join('').split('d').length - 1; }); entre(); return jeu;
   };
@@ -4590,7 +4606,7 @@ const gy = { x1: 2, x2: 50, y: -9, a: 19, b: 20, k2: .88, u: 9, sourcil: fonce(T
 ;
 /* src/histoire/20-scenes.js */
 /* Le scénario. Réplique : { q: qui, t: texte, e: jeu, p: pose, cam: 'large'|'moyen'|'gros', a: { autre: {...} }, son, ono, fx, signe, bulle }
-   q peut être un acteur de la case « radio » (ceux qui parlent dans l'oreillette). Aucune réplique de plus de 110 caractères. */
+   q peut être un acteur de la case « radio » (ceux qui parlent dans l'oreillette). Aucune réplique de plus de 110 caractères. */
 Coffre.scenario = {
   prologue: {
     decor: 'rue', lieu: 'Minuit moins le quart, devant la Banque Quotient', d: { musique: 1, phares: 1 },
@@ -4616,7 +4632,7 @@ Coffre.scenario = {
       { q: 'vega', t: 'Je suis dans le hall. Ton plan annonce un escalier sur la gauche, c\'est ça ?', e: 'ruse', cam: 'moyen', son: 'pas', solo: 1 },
       { q: 'prof', t: 'Un escalier magnifique. Prends-le.', e: 'fier', p: 'lit' },
       { q: 'vega', t: 'À gauche, il y a un mur. Et un radiateur.', e: 'blase', p: 'pointe', dir: -1, cam: 'large' },
-      { q: 'prof', t: 'Curieux. Et à droite, est-ce que tu vois « dessert au choix » ?', e: 'doute', p: 'lit', a: { turbo: { e: 'doute' }, vega: { dir: 1, e: 'surprise', p: 'repos' } } },
+      { q: 'prof', t: 'Curieux. Et à droite, est-ce que tu vois « dessert au choix » ?', e: 'doute', p: 'lit', a: { turbo: { e: 'doute' }, vega: { dir: 1, e: 'surprise', p: 'repos' } } },
       { q: 'vega', t: 'Prof. Ton plan, c\'est un set de table de pizzeria !', e: 'surprise', p: 'tete', cam: 'gros', fx: 'rayons', bulle: 'cri', son: 'boum' },
       { q: 'prof', t: 'Ça explique la tache de sauce. Bon, on improvise. Qui garde la porte ?', e: 'gene', p: 'paumes', tient: null, a: { turbo: { e: 'rire' }, vega: { e: 'blase', p: 'croise' } } },
       { q: 'calculette', t: 'HALTE ! Tu me donnes le bon résultat ou je sonne. Hier, j\'ai fait enfermer le facteur.', e: 'colere', p: 'pointe', cam: 'large', a: { calculette: { cache: 0 }, vega: { e: 'surprise', p: 'paumes' } }, bulle: 'cri', son: 'alarme', solo: 1 },
@@ -4753,7 +4769,7 @@ Coffre.scenario = {
 
   const existe = cle => !!(TXT[cle] && P && G);
   const joue = (page, cle, { fin, son = () => { }, tenue } = {}) => {
-    const colle = x => x.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+    const colle = x => x.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
     const S = { ...TXT[cle], dit: TXT[cle].dit.map(d => ({ ...d, t: colle(d.t) })) }, doux = calme(), z = el('div.h-scene', page), cv = el('canvas', z), c = cv.getContext('2d'); cv.setAttribute('aria-hidden', 'true'); z.tabIndex = -1;
     const lieu = el('p.h-lieu', z), bu = el('div.h-bulle', z), nom = el('b.h-nom', bu), tx = el('p.h-texte', bu), lu = el('span'), reste = el('span.h-reste'); tx.append(lu, reste); bu.setAttribute('aria-hidden', 'true');
     const dit = el('p.u-cache', z); dit.setAttribute('aria-live', 'polite');
@@ -4911,7 +4927,7 @@ Coffre.scenario = {
       }, {
         titre: 'Une équation en équilibre',
         texte: t`Résoudre, c'est trouver le nombre $x$ qui rend l'égalité vraie. Tout ce que tu fais à gauche, tu le fais aussi à droite.`,
-        but: t`isole $x$ pour obtenir une ligne de la forme « $x =$ un nombre ».`,
+        but: t`isole $x$ pour obtenir une ligne de la forme « $x =$ un nombre ».`,
         montage(z, ok) {
           const a = 3; let b = 4, c = 19; const eq = el('div', z); eq.style.fontSize = '1.5em';
           const lu = el('p', z, '&nbsp;');
@@ -4946,9 +4962,9 @@ Coffre.scenario = {
               if (vus.includes(n)) lu.textContent = 'Celle-ci, tu l\'as déjà donnée. Trouve une autre écriture.';
               else { vus.push(n); lu.textContent = vus.length === 1 ? 'Compris : un demi. Essaie une autre écriture.' : 'Compris aussi : le jeu compare les valeurs, pas les caractères.'; }
             } else if (verif.corrige({ type: 'expression', variable: 'x', reponse: 'x^2' }, d).statut === 'juste') { carre = d; rendu(lu, 'Compris : $x^2$.'); }
-            else lu.textContent = 'Le jeu ne reconnaît ni un demi ni x au carré. Vérifie la ligne « Je lis ».';
+            else lu.textContent = 'Le jeu ne reconnaît ni un demi ni x au carré. Vérifie la ligne « Je lis ».';
             etat(); i.value = ''; i.dispatchEvent(new Event('input')); i.focus({ preventScroll: true });
-            if (vus.length > 1 && carre) ok('Tu sais tout : fractions, virgules et puissances passent. La ligne « Je lis » te montre toujours ce que le jeu a compris.');
+            if (vus.length > 1 && carre) ok('Tu sais tout : fractions, virgules et puissances passent. La ligne « Je lis » te montre toujours ce que le jeu a compris.');
           };
           i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); teste(); } });
           boutons(z, [{ nom: 'Tester', clic: teste }]); etat();
@@ -5065,7 +5081,7 @@ Coffre.scenario = {
           const [a, b] = r.choix([[1, 1], [2, 1], [-1, 1], [-2, 1], [1, 2], [-1, 2], [3, 2], [-3, 2]]), p = r.entNZ(-2, 3), m = a / b;
           return {
             type: 'expression', variable: 'x', avant: '$f(x) =$', enonce: t`Voici la droite qui représente une fonction $f$. Elle passe par le point $A(${b}\,;\,${p + a})$. Trouve l'expression de $f(x)$.`, reponse: `${a}/${b}*x+${p}`.replace('+-', '-'),
-            figure: z => { const g = graphe(z, { x: [-5, 5], y: [-5, 5], h: 400, l: 520, pasX: 1, pasY: 1, titre: 'Droite à lire' }); g.courbe(x => m * x + p); g.point(0, p); g.point(b, p + a); g.texte(b + .45, p + a + .3, 'A'); },
+            figure: z => { const g = graphe(z, { x: [-5, 5], y: [-6, 7], h: 440, l: 520, pasX: 1, pasY: 1, titre: 'Droite à lire' }); g.courbe(x => m * x + p); g.point(0, p); g.point(b, p + a); g.texte(b + .45, p + a + .3, 'A'); },
             indice: t`Lis d'abord la hauteur en $x = 0$, puis compte les carreaux entre les deux points rouges.`,
             corrige: t`<p>La droite coupe l'axe vertical à la hauteur $${p}$, donc $p = ${p}$.</p><p>D'un point rouge à l'autre, on avance de $${b}$ et on ${a < 0 ? 'descend' : 'monte'} de $${Math.abs(a)}$, donc $m = ${F.frac(a, b)}$.</p>$$f(x) = ${F.poly([[a, b], p])}$$`
           };
@@ -5101,7 +5117,7 @@ Coffre.scenario = {
         id: '1.1', titre: 'Suites arithmétiques',
         etapes: [{
           titre: 'Une suite, des casiers numérotés',
-          texte: t`Une suite est une liste de nombres rangés dans l'ordre, et numérotés ici à partir de $0$. On note $u_n$ (lis « u indice n ») le nombre qui porte le numéro $n$ : ce numéro s'appelle son indice, ou son rang.`,
+          texte: t`Une suite est une liste de nombres rangés dans l'ordre, et numérotés ici à partir de $0$. On note $u_n$ (lis « u indice n ») le nombre qui porte le numéro $n$ : ce numéro s'appelle son indice, ou son rang.`,
           but: t`ouvre le casier qui contient $u_4$.`,
           montage(z, ok) {
             const V = [5, 8, 11, 14, 17, 20], lu = el('p', null, 'Les casiers sont rangés dans l\'ordre, le premier est à gauche.');
@@ -5387,7 +5403,7 @@ Coffre.scenario = {
           },
           video: ['b_somme']
         }],
-        retenir: t`<p>Les points de suspension veulent dire « et ainsi de suite ».</p><ul><li>$1 + 2 + \dots + n = \dfrac{n(n+1)}{2}$</li><li>Somme de termes qui se suivent dans une suite arithmétique :<br>nombre de termes $\times\ \dfrac{\text{premier} + \text{dernier}}{2}$</li><li>Si $q \neq 1$ : $1 + q + q^2 + \dots + q^n$ $= \dfrac{q^{n+1} - 1}{q - 1}$ $= \dfrac{1 - q^{n+1}}{1 - q}$. Si le premier terme est $u_0$ au lieu de $1$, on multiplie cette somme par $u_0$.</li></ul>
+        retenir: t`<p>Les points de suspension veulent dire « et ainsi de suite ».</p><ul><li>$1 + 2 + \dots + n = \dfrac{n(n+1)}{2}$</li><li>Somme de termes qui se suivent dans une suite arithmétique :<br>nombre de termes $\times\ \dfrac{\text{premier} + \text{dernier}}{2}$</li><li>Si $q \neq 1$ : $1 + q + q^2 + \dots + q^n$ $= \dfrac{q^{n+1} - 1}{q - 1}$ $= \dfrac{1 - q^{n+1}}{1 - q}$. Si le premier terme est $u_0$ au lieu de $1$, on multiplie cette somme par $u_0$.</li></ul>
 <p>Le piège : de $u_p$ à $u_n$, il y a $n - p + 1$ termes. De $u_0$ à $u_n$, il y en a donc $n + 1$.</p>`,
         video: ['b_somme'],
         questions: [
@@ -5474,7 +5490,7 @@ Coffre.scenario = {
               N.slice(1).forEach(n => S.push(g.seg(n - 1, U[n - 1], n, U[n], { couleur: U[n] > U[n - 1] ? 'vert' : U[n] < U[n - 1] ? 'rouge' : 'gris' })));
               N.forEach(n => { if (dansCadre(g, U[n])) S.push(g.point(n, U[n], { couleur: 'bleu' })); });
               const cst = u === 0 || q === 1, m = u && q > 0 && (u > 0) === (q > 1) && !cst;
-              rendu(lu, (u ? t`$u_n = ${F.n(u)} \times ${F.p(q)}^n$ : ` : t`$u_n = 0$ : `) + (cst ? 'constante, elle ne bouge pas.' : q < 0 ? 'elle change de signe à chaque pas, ni croissante ni décroissante.' : m ? 'croissante.' : 'décroissante.'));
+              rendu(lu, (u ? t`$u_n = ${F.n(u)} \times ${F.p(q)}^n$ : ` : t`$u_n = 0$ : `) + (cst ? 'constante, elle ne bouge pas.' : q === 0 ? 'elle saute à 0 dès le deuxième terme, puis ne bouge plus.' : q < 0 ? 'elle change de signe à chaque pas, ni croissante ni décroissante.' : m ? 'croissante.' : 'décroissante.'));
               if (m && u < 0) ok(t`Multiplier un nombre négatif par $${F.n(q)}$ le rapproche de $0$ : il remonte, donc la suite est croissante.`);
             };
             a = curseur(z, { nom: 'Départ $u_0$', min: -4, max: 4, val: 2, surBouge: maj }); b = curseur(z, { nom: 'Raison $q$', min: -1.25, max: 1.75, pas: .25, val: 1.25, surBouge: maj });
@@ -6669,7 +6685,7 @@ Coffre.scenario = {
         let a, b, c, d; do[a, b, c, d] = r.melange([-3, -2, -1, 1, 2, 3]); while (Math.abs(a * d - b * c) < 3);
         return {
           type: 'qcm', enonce: t`La machine envoie $\vec{\imath}$ sur la flèche rouge et $\vec{\jmath}$ sur la flèche verte. Quelle est sa matrice ?`,
-          figure: z => { const g = graphe(z, { x: [-5.6, 5.6], y: [-3.8, 3.8], h: 390, ortho: true, l: 560, pasY: 1, titre: `Flèche rouge (${a} ; ${c}), flèche verte (${b} ; ${d})` }); g.fleche(0, 0, a, c, { couleur: 'rouge' }); g.fleche(0, 0, b, d, { couleur: 'vert' }); g.texte(a + Math.sign(a) * .25, c + .1, 'image de i', { couleur: 'rouge', ancre: a > 0 ? 'start' : 'end' }); g.texte(b + Math.sign(b) * .25, d + .1, 'image de j', { couleur: 'vert', ancre: b > 0 ? 'start' : 'end' }); },
+          figure: z => { const g = graphe(z, { x: [-5.6, 5.6], y: [-3.8, 3.8], h: 390, ortho: true, l: 560, pasY: 1, titre: `Flèche rouge (${a} ; ${c}), flèche verte (${b} ; ${d})` }); g.fleche(0, 0, a, c, { couleur: 'rouge' }); g.fleche(0, 0, b, d, { couleur: 'vert' }); g.texte(a, c + (c > 0 ? .3 : -.62), 'image de i', { couleur: 'rouge', ancre: 'middle' }); g.texte(b, d + (d > 0 ? .3 : -.62), 'image de j', { couleur: 'vert', ancre: 'middle' }); },
           choix: [[[a, b], [c, d]], [[a, c], [b, d]], [[b, a], [d, c]], [[c, a], [d, b]]].map(m => `$${F.mat(m)}$`), bonne: 0, indice: 'Les images se rangent en colonnes, pas en lignes.', video: ['b_transfo'],
           corrige: t`<p>La flèche rouge arrive en $(${F.n(a)}\,;${F.n(c)})$ : c'est la première colonne.</p><p>La flèche verte arrive en $(${F.n(b)}\,;${F.n(d)})$ : c'est la deuxième colonne.</p>$$A = ${F.mat([[a, b], [c, d]])}$$`
         };
@@ -6695,7 +6711,7 @@ Coffre.scenario = {
       montage: (z, ok) => produit(z, [[2, 1], [0, 3]], [[1, 4], [2, -1]], [[0, 0], [0, 1], [1, 0], [1, 1]], ok, 'Quatre cases, quatre fois le même geste.')
     }, {
       titre: 'L\'ordre compte',
-      texte: t`<p>Le produit enchaîne deux machines : $ET$ veut dire « $T$ d'abord, puis $E$ », on lit de droite à gauche. La matrice $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, appelée <b>identité</b>, est une machine à part.</p>`,
+      texte: t`<p>Le produit enchaîne deux machines : $ET$ veut dire « $T$ d'abord, puis $E$ », on lit de droite à gauche. La matrice $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, appelée <b>identité</b>, est une machine à part.</p>`,
       but: 'enchaîne $T$ et $E$ dans un ordre, recommence dans l\'autre ordre, et teste aussi la machine $I$.',
       montage(z, ok) {
         const MA = { T: [[0, -1], [1, 0]], E: [[2, 0], [0, 1]], I: [[1, 0], [0, 1]] }, S = [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [0, 2]];
@@ -6852,7 +6868,7 @@ Coffre.scenario = {
         maj(); return { resoudre() { v.place(-3, -1); v.place(1, -2); } };
       }, video: ['b_det']
     }],
-    retenir: t`$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$$<p>Les barres droites veulent dire « déterminant de ».</p><ul style="overflow-x:auto;overflow-y:hidden"><li>$|\det A|$, sa valeur sans le signe, est l'aire du parallélogramme construit sur les colonnes.</li><li>$\det A = 0$ : les colonnes sont alignées, tout est aplati.</li><li>$\det A \lt 0$ : le plan est retourné.</li></ul>`,
+    retenir: t`$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$$<p>Les barres droites veulent dire « déterminant de ».</p><ul style="overflow-x:auto;overflow-y:hidden"><li>$|\det A|$, sa valeur sans le signe, est l'aire du parallélogramme construit sur les colonnes.</li><li>$\det A = 0$ : les colonnes sont alignées, tout est aplati.</li><li>$\det A \lt 0$ : le plan est retourné.</li></ul>`,
     video: ['b_det'],
     questions: [
       r => {
@@ -7017,10 +7033,10 @@ Coffre.scenario = {
   ];
   const branches = (a, b, c) => [a, 1 - a, b, 1 - b, c, 1 - c].map(rd);
   const l51 = {
-    id: '5.1', titre: 'Arbres et « sachant que »',
+    id: '5.1', titre: 'Arbres et « sachant que »',
     etapes: [{
       titre: 'Sachant que',
-      texte: t`Une probabilité va de $0$ (impossible) à $1$ (certain). Ici : les gardes qui dorment, divisés par tous les gardes du groupe. « Sachant que » réduit le groupe : on ne compte plus que ceux qui vérifient la condition.`,
+      texte: t`Une probabilité va de $0$ (impossible) à $1$ (certain). Ici : les gardes qui dorment, divisés par tous les gardes du groupe. « Sachant que » réduit le groupe : on ne compte plus que ceux qui vérifient la condition.`,
       but: 'regarde les trois groupes, puis tire un garde dans celui où tu as le plus de chances de trouver un dormeur.',
       montage(z, ok) {
         const g = graphe(z, { x: [0, 20], y: [-.2, 6], h: 230, axes: false, grille: false, titre: 'Cent gardes : 40 avec une casquette, dont 10 dorment, et 60 sans casquette, dont 30 dorment' });
@@ -7065,54 +7081,54 @@ Coffre.scenario = {
         return { resoudre() { clic(0); clic(2); } };
       }, video: ['m_totales']
     }],
-    retenir: t`<ul><li><b>Contraire</b> de $A$, noté $\overline{A}$ : $P(\overline{A}) = 1 - P(A)$.</li><li>$P_A(B)$ se lit « probabilité de $B$ <b>sachant</b> $A$ » : on ne garde que les cas où $A$ est vrai.</li><li>$A \cap B$ veut dire « $A$ et $B$ à la fois ».</li><li style="margin:.6em 0">Le long d'un chemin, on multiplie : $P(A \cap B) = P(A) \times P_A(B)$.</li><li style="margin:.9em 0">Dans l'autre sens, on divise : $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$.</li><li>Probabilités totales : on additionne les chemins qui mènent à $B$ :</li></ul>$$P(B) = P(A) \times P_A(B) + P(\overline{A}) \times P_{\overline{A}}(B)$$`,
+    retenir: t`<ul><li><b>Contraire</b> de $A$, noté $\overline{A}$ : $P(\overline{A}) = 1 - P(A)$.</li><li>$P_A(B)$ se lit « probabilité de $B$ <b>sachant</b> $A$ » : on ne garde que les cas où $A$ est vrai.</li><li>$A \cap B$ veut dire « $A$ et $B$ à la fois ».</li><li style="margin:.6em 0">Le long d'un chemin, on multiplie : $P(A \cap B) = P(A) \times P_A(B)$.</li><li style="margin:.9em 0">Dans l'autre sens, on divise : $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$.</li><li>Probabilités totales : on additionne les chemins qui mènent à $B$ :</li></ul>$$P(B) = P(A) \times P_A(B) + P(\overline{A}) \times P_{\overline{A}}(B)$$`,
     video: ['m_condi', 'b_bayes'],
     questions: [
       r => {
         const D = r.choix(DUOS), p = branches(dix(r, 1, 8), dix(r, 1, 9), dix(r, 1, 9));
         return {
-          type: 'champs', enonce: t`$A$ : « ${D.a} ». $P(A) = ${N(p[0])}$. Complète l'arbre : combien valent les branches marquées $x$, $y$ et $z$ ?`, figure: z => arbre(z, { n1: D.n1, n2: D.n2, p: [txt(p[0]), 'x', txt(p[2]), 'y', 'z', txt(p[5])] }),
+          type: 'champs', enonce: t`$A$ : « ${D.a} ». $P(A) = ${N(p[0])}$. Complète l'arbre : combien valent les branches marquées $x$, $y$ et $z$ ?`, figure: z => arbre(z, { n1: D.n1, n2: D.n2, p: [txt(p[0]), 'x', txt(p[2]), 'y', 'z', txt(p[5])] }),
           champs: [{ nom: '$x =$', reponse: p[1] }, { nom: '$y =$', reponse: p[3] }, { nom: '$z =$', reponse: p[4] }], indice: 'Deux branches qui partent du même point font $1$ en tout.',
           corrige: t`<p>Les branches qui partent d'un même point ont une somme égale à $1$.</p><ul><li>$x = 1 - ${N(p[0])} = ${N(p[1])}$</li><li>$y = 1 - ${N(p[2])} = ${N(p[3])}$</li><li>$z = 1 - ${N(p[5])} = ${N(p[4])}$</li></ul>`
         };
       },
       r => {
         const p = r.ent(3, 97) / 100;
-        return { type: 'nombre', enonce: t`Une caméra du Baron tombe en panne avec une probabilité de $${N(p)}$. Quelle est la probabilité qu'elle fonctionne ?`, reponse: rd(1 - p), indice: 'C\'est l\'événement contraire.', corrige: t`<p>« Fonctionner » est le contraire de « tomber en panne » :</p>$$1 - ${N(p)} = ${N(1 - p)}$$` };
+        return { type: 'nombre', enonce: t`Une caméra du Baron tombe en panne avec une probabilité de $${N(p)}$. Quelle est la probabilité qu'elle fonctionne ?`, reponse: rd(1 - p), indice: 'C\'est l\'événement contraire.', corrige: t`<p>« Fonctionner » est le contraire de « tomber en panne » :</p>$$1 - ${N(p)} = ${N(1 - p)}$$` };
       },
       r => {
         const cas = r.choix([20, 40, 50]), sans = 100 - cas, a = cas * r.choix([1, 2, 3, 4]) / 5, b = sans * r.choix([1, 2, 3, 4]) / 5, k = r.ent(0, 1), n = k ? sans : cas, m = k ? b : a, td = 'style="padding:9px 14px;border:1px solid #d8ccb0;text-align:center"';
         return {
           type: 'nombre', enonce: t`Voici les $100$ gardes de la banque.<div style="overflow-x:auto"><table style="border-collapse:collapse;margin:.6em auto"><tr><td ${td}></td><td ${td}><b>Dort</b></td><td ${td}><b>Veille</b></td></tr><tr><td ${td}><b>Casquette</b></td><td ${td}>$${a}$</td><td ${td}>$${cas - a}$</td></tr><tr><td ${td}><b>Pas de casquette</b></td><td ${td}>$${b}$</td><td ${td}>$${sans - b}$</td></tr></table></div>On en tire un au hasard. Il ${k ? 'n\'a pas de' : 'a une'} casquette. Quelle est la probabilité qu'il dorme, sachant cela ?`, reponse: rd(m / n),
-          indice: 'Ne regarde qu\'une seule ligne du tableau.', corrige: t`<p>On ne garde que la ligne « ${k ? 'pas de casquette' : 'casquette'} » : elle compte $${m} + ${n - m} = ${n}$ gardes, dont $${m}$ qui dorment.</p>$$\frac{${m}}{${n}} = ${N(m / n)}$$<p>Diviser par $100$ serait le piège : on sait déjà dans quelle ligne on est.</p>`
+          indice: 'Ne regarde qu\'une seule ligne du tableau.', corrige: t`<p>On ne garde que la ligne « ${k ? 'pas de casquette' : 'casquette'} » : elle compte $${m} + ${n - m} = ${n}$ gardes, dont $${m}$ qui dorment.</p>$$\frac{${m}}{${n}} = ${N(m / n)}$$<p>Diviser par $100$ serait le piège : on sait déjà dans quelle ligne on est.</p>`
         };
       },
       r => {
         const D = r.choix(DUOS), a = dix(r, 2, 8), b = dix(r, 1, 9);
         return {
-          type: 'nombre', enonce: t`$A$ : « ${D.a} ». $B$ : « ${D.b} ». On sait que $P(A) = ${N(a)}$ et $P_A(B) = ${N(b)}$. Calcule $P(A \cap B)$, la probabilité que les deux arrivent.`, avant: t`$P(A \cap B) =$`, reponse: rd(a * b), indice: 'C\'est un seul chemin de l\'arbre : on multiplie.',
+          type: 'nombre', enonce: t`$A$ : « ${D.a} ». $B$ : « ${D.b} ». On sait que $P(A) = ${N(a)}$ et $P_A(B) = ${N(b)}$. Calcule $P(A \cap B)$, la probabilité que les deux arrivent.`, avant: t`$P(A \cap B) =$`, reponse: rd(a * b), indice: 'C\'est un seul chemin de l\'arbre : on multiplie.',
           corrige: t`<p>On suit le chemin $A$ puis $B$ et on multiplie :</p>$$P(A \cap B) = P(A) \times P_A(B) = ${N(a)} \times ${N(b)} = ${N(a * b)}$$`
         };
       },
       r => {
         const D = r.choix(DUOS), a = dix(r, 2, 8), b = dix(r, 1, 9);
         return {
-          type: 'nombre', enonce: t`$A$ : « ${D.a} ». $B$ : « ${D.b} ». On sait que $P(A) = ${N(a)}$ et $P(A \cap B) = ${N(a * b)}$. Calcule $P_A(B)$.`, avant: '$P_A(B) =$', reponse: rd(b), indice: t`$P(A) \times P_A(B) = P(A \cap B)$ : quel nombre manque ?`, video: ['m_condi'],
+          type: 'nombre', enonce: t`$A$ : « ${D.a} ». $B$ : « ${D.b} ». On sait que $P(A) = ${N(a)}$ et $P(A \cap B) = ${N(a * b)}$. Calcule $P_A(B)$.`, avant: '$P_A(B) =$', reponse: rd(b), indice: t`$P(A) \times P_A(B) = P(A \cap B)$ : quel nombre manque ?`, video: ['m_condi'],
           corrige: t`<p>Le chemin donne $P(A) \times P_A(B) = P(A \cap B)$. On divise :</p>$$P_A(B) = \frac{P(A \cap B)}{P(A)} = \frac{${N(a * b)}}{${N(a)}} = ${N(b)}$$`
         };
       },
       r => {
         const D = r.choix(DUOS), k = r.ent(0, 1);
         return {
-          type: 'qcm', enonce: t`$A$ : « ${D.a} ». $B$ : « ${D.b} ». Que veut dire $${k ? 'P_A(B)' : t`P(A \cap B)`}$ ?`, choix: [t`La probabilité de « ${D.b} », sachant « ${D.a} »`, t`La probabilité de « ${D.a} » et « ${D.b} » à la fois`, t`La probabilité de « ${D.a} », sachant « ${D.b} »`], bonne: k ? 0 : 1, indice: t`Le petit $A$ en bas veut dire « sachant $A$ ». Le signe $\cap$ veut dire « et ».`,
-          corrige: k ? t`<p>$P_A(B)$ est la probabilité de $B$ <b>sachant</b> $A$ : on sait déjà « ${D.a} », et on cherche les chances de « ${D.b} ».</p>` : t`<p>$A \cap B$ veut dire « $A$ et $B$ » : les deux événements arrivent. Rien n'est supposé connu à l'avance.</p>`
+          type: 'qcm', enonce: t`$A$ : « ${D.a} ». $B$ : « ${D.b} ». Que veut dire $${k ? 'P_A(B)' : t`P(A \cap B)`}$ ?`, choix: [t`La probabilité de « ${D.b} », sachant « ${D.a} »`, t`La probabilité de « ${D.a} » et « ${D.b} » à la fois`, t`La probabilité de « ${D.a} », sachant « ${D.b} »`], bonne: k ? 0 : 1, indice: t`Le petit $A$ en bas veut dire « sachant $A$ ». Le signe $\cap$ veut dire « et ».`,
+          corrige: k ? t`<p>$P_A(B)$ est la probabilité de $B$ <b>sachant</b> $A$ : on sait déjà « ${D.a} », et on cherche les chances de « ${D.b} ».</p>` : t`<p>$A \cap B$ veut dire « $A$ et $B$ » : les deux événements arrivent. Rien n'est supposé connu à l'avance.</p>`
         };
       },
       r => {
         const D = r.choix(DUOS); let a, b, c; do { a = dix(r, 2, 8); b = dix(r, 1, 9); c = dix(r, 1, 9); } while (b === c); const p = branches(a, b, c), v = rd(a * b + (1 - a) * c);
         return {
-          type: 'nombre', enonce: t`$A$ : « ${D.a} », avec $P(A) = ${N(a)}$. $B$ : « ${D.b} ». Combien vaut $P(B)$ ?`, figure: z => arbre(z, { n1: D.n1, n2: D.n2, p: p.map(txt) }), reponse: v, indice: 'Deux chemins mènent à $B$. Multiplie le long de chacun, puis additionne.', video: ['m_totales'],
-          corrige: t`<p>Deux chemins mènent à « ${D.n2[0].toLowerCase()} ».</p><ul><li>${D.n1[0]} : $${N(a)} \times ${N(b)} = ${N(a * b)}$</li><li>${D.n1[1]} : $${N(1 - a)} \times ${N(c)} = ${N((1 - a) * c)}$</li></ul><p>On additionne :</p>$$${N(a * b)} + ${N((1 - a) * c)} = ${N(v)}$$`
+          type: 'nombre', enonce: t`$A$ : « ${D.a} », avec $P(A) = ${N(a)}$. $B$ : « ${D.b} ». Combien vaut $P(B)$ ?`, figure: z => arbre(z, { n1: D.n1, n2: D.n2, p: p.map(txt) }), reponse: v, indice: 'Deux chemins mènent à $B$. Multiplie le long de chacun, puis additionne.', video: ['m_totales'],
+          corrige: t`<p>Deux chemins mènent à « ${D.n2[0].toLowerCase()} ».</p><ul><li>${D.n1[0]} : $${N(a)} \times ${N(b)} = ${N(a * b)}$</li><li>${D.n1[1]} : $${N(1 - a)} \times ${N(c)} = ${N((1 - a) * c)}$</li></ul><p>On additionne :</p>$$${N(a * b)} + ${N((1 - a) * c)} = ${N(v)}$$`
         };
       }
     ]
@@ -7221,13 +7237,13 @@ Coffre.scenario = {
       texte: t`Avec $n$ essais et une probabilité de succès $p$, les barres montrent les chances d'avoir $0$, $1$, $2$ succès, etc. En moyenne, on obtient $n \times p$ succès : c'est l'espérance.`,
       but: 'règle $n$ et $p$ pour obtenir $6$ succès en moyenne.',
       montage(z, ok) {
-        const g = graphe(z, { x: [-1, 13], y: [-.06, .75], h: 300, pasX: 1, pasY: .2, titre: 'Loi binomiale : probabilité de chaque nombre de succès' }), B = Array.from({ length: 13 }, (_, k) => g.rect(k - .36, 0, k + .36, 0, { couleur: 'vert', opacite: .55 })), m = g.seg(0, 0, 0, .75, { couleur: 'rouge', pointille: 1 }), d = ligne(z); let n = 5, p = .3;
-        const maj = () => { let c = 1; B.forEach((b, k) => { const v = k > n ? 0 : c * p ** k * (1 - p) ** (n - k); c = c * (n - k) / (k + 1); b.maj(k - .36, 0, k + .36, v); }); m.maj(n * p, 0, n * p, .75); rendu(d, t`En pointillés, la moyenne : $${n} \times ${N(p)} = ${N(n * p)}$`); if (Math.abs(n * p - 6) < 1e-9) ok('Les plus grandes barres sont autour de $6$ : la moyenne tombe là où la loi est la plus haute.'); };
+        const g = graphe(z, { x: [-1, 13], y: [-.06, 1.02], h: 320, pasX: 1, pasY: .2, titre: 'Loi binomiale : probabilité de chaque nombre de succès' }), B = Array.from({ length: 13 }, (_, k) => g.rect(k - .36, 0, k + .36, 0, { couleur: 'vert', opacite: .55 })), m = g.seg(0, 0, 0, 1, { couleur: 'rouge', pointille: 1 }), d = ligne(z); let n = 5, p = .3;
+        const maj = () => { let c = 1; B.forEach((b, k) => { const v = k > n ? 0 : c * p ** k * (1 - p) ** (n - k); c = c * (n - k) / (k + 1); b.maj(k - .36, 0, k + .36, v); }); m.maj(n * p, 0, n * p, 1); rendu(d, t`En pointillés, la moyenne : $${n} \times ${N(p)} = ${N(n * p)}$`); if (Math.abs(n * p - 6) < 1e-9) ok('Les plus grandes barres sont autour de $6$ : la moyenne tombe là où la loi est la plus haute.'); };
         const cn = curseur(z, { nom: '$n$', min: 1, max: 12, pas: 1, val: 5, surBouge: x => { n = x; maj(); } }), cp = curseur(z, { nom: '$p$', min: .1, max: .9, pas: .1, val: .3, format: x => '$' + N(x) + '$', surBouge: x => { p = rd(x); maj(); } }); maj();
         return { resoudre() { cn.set(10); cp.set(.6); } };
       }
     }],
-    retenir: t`<ul><li><b>Indépendants</b> : $P(A \cap B) = P(A) \times P(B)$.</li><li>On répète $n$ fois la même expérience, de façon indépendante, avec une probabilité de succès $p$. Le nombre de succès $X$ suit la <b>loi binomiale</b> de paramètres $n$ et $p$.</li><li style="margin:.6em 0">Exactement $k$ succès : on compte les chemins, puis</li></ul>$$P(X = k) = \text{nombre de chemins} \times p^k \times (1 - p)^{n - k}$$<ul><li>Nombre de chemins pour $0$, $1$, $2$ succès, etc. :<br>$n = 2$ : $1$, $2$, $1$<br>$n = 3$ : $1$, $3$, $3$, $1$<br>$n = 4$ : $1$, $4$, $6$, $4$, $1$</li><li style="margin:.6em 0"><b>Au moins un</b> succès : on passe par le contraire, « aucun ». $P(X \geq 1) = 1 - (1 - p)^n$.</li><li>En moyenne : $E(X) = n \times p$.</li></ul>`,
+    retenir: t`<ul><li><b>Indépendants</b> : $P(A \cap B) = P(A) \times P(B)$.</li><li>On répète $n$ fois la même expérience, de façon indépendante, avec une probabilité de succès $p$. Le nombre de succès $X$ suit la <b>loi binomiale</b> de paramètres $n$ et $p$.</li><li style="margin:.6em 0">Exactement $k$ succès : on compte les chemins, puis</li></ul>$$P(X = k) = \text{nombre de chemins} \times p^k \times (1 - p)^{n - k}$$<ul><li>Nombre de chemins pour $0$, $1$, $2$ succès, etc. :<br>$n = 2$ : $1$, $2$, $1$<br>$n = 3$ : $1$, $3$, $3$, $1$<br>$n = 4$ : $1$, $4$, $6$, $4$, $1$</li><li style="margin:.6em 0"><b>Au moins un</b> succès : on passe par le contraire, « aucun ». $P(X \geq 1) = 1 - (1 - p)^n$.</li><li>En moyenne : $E(X) = n \times p$.</li></ul>`,
     video: ['m_binomiale'],
     questions: [
       r => {
@@ -7235,7 +7251,7 @@ Coffre.scenario = {
         return { type: 'nombre', enonce: t`Le garde du hall dort avec une probabilité de $${N(a)}$, celui du toit avec une probabilité de $${N(b)}$. Ils sont indépendants. Quelle est la probabilité que les deux dorment en même temps ?`, reponse: rd(a * b), indice: 'Indépendants, et les deux à la fois : quelle opération ?', corrige: t`<p>Les événements sont indépendants, donc on multiplie :</p>$$${N(a)} \times ${N(b)} = ${N(a * b)}$$` };
       },
       r => {
-        const a = dix(r, 2, 8), b = dix(r, 2, 8), vrai = r.ent(0, 1), c = vrai ? rd(a * b) : rd(a * b + (a * b > .3 ? -.05 : .05));
+        const a = dix(r, 2, 8), b = dix(r, 2, 8), vrai = r.ent(0, 1), c = vrai ? rd(a * b) : rd(a * b + (a * b > .3 ? -.02 : .02));
         return { type: 'qcm', fixe: true, enonce: t`On sait que $P(A) = ${N(a)}$, $P(B) = ${N(b)}$ et $P(A \cap B) = ${N(c)}$. $A$ et $B$ sont-ils indépendants ?`, choix: ['Oui', 'Non'], bonne: vrai ? 0 : 1, indice: t`Compare $P(A) \times P(B)$ et $P(A \cap B)$.`, corrige: t`<p>On calcule $P(A) \times P(B) = ${N(a)} \times ${N(b)} = ${N(a * b)}$.</p><p>${vrai ? t`C'est exactement $P(A \cap B)$ : ils sont indépendants.` : t`Or $P(A \cap B) = ${N(c)}$ : ce n'est pas égal, ils ne sont pas indépendants.`}</p>` };
       },
       r => {
@@ -7244,11 +7260,11 @@ Coffre.scenario = {
       },
       r => {
         const n = r.ent(2, 4), k = r.ent(1, n), v = CH[n][k];
-        return { type: 'nombre', enonce: t`Dans un arbre qui répète $${n}$ fois « succès ou échec », combien de chemins donnent exactement $${k}$ succès ?`, reponse: v, indice: t`Écris les chemins avec des S et des E, comme ${'S'.repeat(k) + 'E'.repeat(n - k)}.`, corrige: t`<p>On écrit tous les mots de $${n}$ lettres avec exactement $${k}$ fois la lettre S :</p><p>${Array.from({ length: 2 ** n }, (_, i) => i.toString(2).padStart(n, '0').replace(/1/g, 'S').replace(/0/g, 'E')).filter(m => m.split('S').length - 1 === k).join(', ')}.</p><p>Il y en a $${v}$.</p>` };
+        return { type: 'nombre', enonce: t`Dans un arbre qui répète $${n}$ fois « succès ou échec », combien de chemins donnent exactement $${k}$ succès ?`, reponse: v, indice: t`Écris les chemins avec des S et des E, comme ${'S'.repeat(k) + 'E'.repeat(n - k)}.`, corrige: t`<p>On écrit tous les mots de $${n}$ lettres avec exactement $${k}$ fois la lettre S :</p><p>${Array.from({ length: 2 ** n }, (_, i) => i.toString(2).padStart(n, '0').replace(/1/g, 'S').replace(/0/g, 'E')).filter(m => m.split('S').length - 1 === k).join(', ')}.</p><p>Il y en a $${v}$.</p>` };
       },
       r => {
         const n = r.ent(2, 3), p = r.choix([.1, .2, .3, .4, .5, .6]), q = rd(1 - p), v = rd(1 - q ** n);
-        return { type: 'nombre', enonce: t`Turbo lance son grappin $${n}$ fois. À chaque essai, il accroche avec une probabilité de $${N(p)}$, et les essais sont indépendants. Quelle est la probabilité qu'il accroche <b>au moins une fois</b> ?`, reponse: v, tol: 5e-4, indice: 'Le contraire de « au moins une fois », c\'est « jamais ».', corrige: t`<p>Le contraire est « il rate les $${n}$ fois ». Rater une fois : $1 - ${N(p)} = ${N(q)}$. Rater $${n}$ fois :</p>$$${N(q)}^{${n}} = ${N(q ** n)}$$<p>On prend le contraire :</p>$$1 - ${N(q ** n)} = ${N(v)}$$` };
+        return { type: 'nombre', enonce: t`Turbo lance son grappin $${n}$ fois. À chaque essai, il accroche avec une probabilité de $${N(p)}$, et les essais sont indépendants. Quelle est la probabilité qu'il accroche <b>au moins une fois</b> ?`, reponse: v, tol: 5e-4, indice: 'Le contraire de « au moins une fois », c\'est « jamais ».', corrige: t`<p>Le contraire est « il rate les $${n}$ fois ». Rater une fois : $1 - ${N(p)} = ${N(q)}$. Rater $${n}$ fois :</p>$$${N(q)}^{${n}} = ${N(q ** n)}$$<p>On prend le contraire :</p>$$1 - ${N(q ** n)} = ${N(v)}$$` };
       },
       r => {
         const L = r.melange([['On lance un dé $5$ fois et on compte les $6$', 'Oui'], ['On tire $5$ fois une carte en la remettant, et on compte les as', 'Oui'], ['On tire $3$ cartes sans les remettre, et on compte les as', 'Non'], ['On lance un dé et on note le nombre obtenu', 'Non']]), [a, b] = L[0];
@@ -7272,9 +7288,9 @@ Coffre.scenario = {
   const coef = k => k === 1 ? '' : k === -1 ? '-' : F.n(k), plus = k => (k < 0 ? '- ' : '+ ') + (Math.abs(k) === 1 ? '' : F.n(Math.abs(k)));
 
   Coffre.monde({
-    id: 6, titre: 'Le grand coffre', salle: 'La salle du coffre', accroche: 'Dix verrous, tout ce que tu sais, une seule porte.',
+    id: 6, titre: 'Le grand coffre', salle: 'La salle du coffre', accroche: 'Huit verrous, tout ce que tu sais, une seule porte.',
     lecons: [{
-      id: '6.1', titre: 'Les dix verrous', etapes: [],
+      id: '6.1', titre: 'Les huit verrous', etapes: [],
       questions: [
         /* 1. Suite arithmétique */
         r => {
@@ -7333,7 +7349,7 @@ Coffre.scenario = {
           return {
             type: 'nombre', unite: 'unités d\'aire', enonce: t`La parabole $y = x^2$ et la droite $y = ${F.poly([s, m])}$ se coupent en $x = ${p}$ et en $x = ${q}$. Calcule l'aire exacte de la surface coloriée, entre les deux courbes.`, reponse: num + '/6',
             figure: z => { const h = Math.max(p * p, q * q), g = graphe(z, { x: [Math.min(p, 0) - 1, q + 1], y: [-.12 * h - .5, h * 1.25 + .5], h: 330, pasX: 1, titre: 'Parabole et droite' }); g.aire(x => s * x + m, p, q, { vers: x => x * x }); g.courbe(x => x * x); g.courbe(x => s * x + m, { couleur: 'rouge' }); g.point(p, p * p, { couleur: 'encre' }); g.point(q, q * q, { couleur: 'encre' }); },
-            indice: 'Intègre « courbe du dessus moins courbe du dessous » entre les deux abscisses. Ici, la droite est au-dessus.',
+            indice: 'Intègre « courbe du dessus moins courbe du dessous » entre les deux abscisses. Ici, la droite est au-dessus.',
             corrige: t`<p>Entre $${p}$ et $${q}$, la droite est au-dessus de la parabole. L'aire vaut donc :</p>$$A = \int_{${p}}^{${q}} \left(${F.poly([-1, s, m])}\right) dx$$<p>Une primitive est :</p>$$F(x) = ${F.poly([[-1, 3], [s, 2], m, 0])}$$<p>Aux bornes : $F(${q}) = ${F.frac(n1, d1)}$ et $F(${p}) = ${F.frac(n0, d0)}$.</p>$$A = ${F.frac(n1, d1)} - ${par(n0, d0)} = ${F.frac(num, 6)}$$<p>Une aire est toujours positive : c'est un bon contrôle.</p>`,
             video: ['m_integrale_cours']
           };
@@ -7375,7 +7391,7 @@ Coffre.scenario = {
           let a, b, c; do { a = r.ent(2, 8) / 10; b = r.ent(5, 9) / 10; c = r.ent(1, 4) / 10; } while (a === .5); const R = x => Math.round(x * 1e4) / 1e4, N = x => F.n(R(x)), T = x => String(R(x)).replace('.', ','), v = R(a * b + (1 - a) * c);
           return {
             type: 'nombre', enonce: t`Dernier verrou. Le Baron choisit la bonne clé avec une probabilité de $${N(a)}$. Avec la bonne clé, la porte s'ouvre avec une probabilité de $${N(b)}$. Avec une mauvaise clé, elle s'ouvre quand même avec une probabilité de $${N(c)}$. Quelle est la probabilité que la porte s'ouvre ?`, reponse: v,
-            indice: 'Dessine l\'arbre : deux chemins mènent à « ouverte ». On multiplie le long de chaque chemin, puis on additionne.',
+            indice: 'Dessine l\'arbre : deux chemins mènent à « ouverte ». On multiplie le long de chaque chemin, puis on additionne.',
             corrige: t`<p>Le premier chemin : bonne clé, puis ouverte.</p>$$${N(a)} \times ${N(b)} = ${N(a * b)}$$<p>Le second : mauvaise clé, avec une probabilité de $1 - ${N(a)} = ${N(1 - a)}$, puis ouverte.</p>$$${N(1 - a)} \times ${N(c)} = ${N((1 - a) * c)}$$<p>On additionne les deux chemins :</p>$$${N(a * b)} + ${N((1 - a) * c)} = ${N(v)}$$`,
             video: ['m_totales']
           };
