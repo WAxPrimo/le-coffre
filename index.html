@@ -3486,7 +3486,7 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
     const tick = dt => {
       G.tv += dt; tm += dt; secousse = Math.max(0, secousse - dt * 26); flash = Math.max(0, flash - dt);
       if (mode === 'pause') return; let f = 1; if (lent > 0) { lent -= dt; f = lentF; }
-      if (mode === 'jeu') { acc = Math.min(acc + dt * f, .06); while (acc >= DT - 1e-9 && mode === 'jeu') { acc -= DT; G.t += DT; if (G.robot) G.robot(G, jeu, DT); if (mode === 'jeu') jeu.pas(DT); } }
+      if (mode === 'jeu') { /* chaque image avance exactement de sa durée, en pas de 1/120 s au plus : sans saccade à 75, 144 ou 165 Hz ni au ralenti */ const d = Math.min(dt * f, .06), n = Math.max(1, Math.ceil(d / DT - .1)), q = d / n; if (d > 0) for (let i = 0; i < n && mode === 'jeu'; i++) { G.t += q; if (G.robot) G.robot(G, jeu, q); if (mode === 'jeu') jeu.pas(q); } }
       else if (mode === 'fin') { if (jeu.pasFin) jeu.pasFin(dt, tm); if (tm > (calme ? .6 : 1.9)) bilan(); }
       else if (mode === 'perdu') { if (jeu.pasFin) jeu.pasFin(dt * f, tm); if (tm > 1.1) menuPerdu(); }
       if (mode === 'intro' && jeu.repos) jeu.repos(dt);
@@ -3498,7 +3498,8 @@ el('p.u-lieu', f, `Salle ${i} · ${m.titre}`); el('h2', f, i === 6 ? 'Le grand c
       const V = G.V, r = V.r * V.s, sx = secousse ? (Math.random() - .5) * secousse / V.s : 0, sy = secousse ? (Math.random() - .5) * secousse / V.s : 0; tour++; c.setTransform(r, 0, 0, r, 0, 0); c.globalAlpha = 1; c.save(); c.translate(sx, sy); jeu.dessine(c, V, mode, tm); c.restore();
       if (flash > 0) { c.globalAlpha = flash; c.fillStyle = flashC; c.fillRect(0, 0, V.w, V.h); c.globalAlpha = 1; } videEtq(); hBi.style.width = 100 * borne(jeu.avance ? jeu.avance() : 0, 0, 1) + '%';
     };
-    const boucle = ms => { raf = requestAnimationFrame(boucle); let dt = Math.min(.05, (ms - (dernier || ms)) / 1000); dernier = ms; /* arrondi doux à 60 ou 120 Hz seulement : 100 et 144 Hz gardent leur vraie durée */ for (const q of [1 / 60, 1 / 120]) if (Math.abs(dt - q) < .0006) dt = q; if (G.manuel) return; tick(dt); dessine(); };
+    let moy = 1 / 60;
+    const boucle = ms => { raf = requestAnimationFrame(boucle); let dt = Math.min(.05, (ms - (dernier || ms)) / 1000); dernier = ms; /* horloge arrondie à la milliseconde (Safari) : on lisse autour de la durée moyenne */ if (dt > 0) { if (Math.abs(dt - moy) < .0015) dt = moy += (dt - moy) * .05; else moy = dt; } if (G.manuel) return; tick(dt); dessine(); };
     G.tick = tick; G.dessine = dessine;
 
     /* ---------- Commandes ---------- */
